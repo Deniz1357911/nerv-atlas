@@ -1,0 +1,12 @@
+{
+  "name": "nerv-atlas",
+  "version": "1.0.0",
+  "description": "Evangelion Tactical Atlas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

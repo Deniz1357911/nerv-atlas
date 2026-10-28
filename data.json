@@ -1,0 +1,42 @@
+{
+  "passwords": {
+    "nerv_user": "nervuser",
+    "seele_user": "seeleuser"
+  },
+  "nerv_stats": {
+    "eko": 5,
+    "mor": 5,
+    "sav": 5,
+    "layers": 0,
+    "m1": 0,
+    "m2": 0,
+    "m3": 0
+  },
+  "seele_stats": {
+    "eko": 5,
+    "mor": 5,
+    "sav": 5
+  },
+  "geo": {
+    "nerv": {
+      "lat": 35.7498947324203,
+      "lng": 139.7330474853516
+    },
+    "seele": {
+      "lat": 59.897710419527876,
+      "lng": 70.66406250000001
+    },
+    "angel": {
+      "lat": 44.213709909702054,
+      "lng": 121.20117187500001
+    },
+    "angelActive": true,
+    "angelName": "4th ANGEL: SACHIEL"
+  },
+  "nerv_items": [],
+  "seele_items": [],
+  "craters": [],
+  "units": [],
+  "speedMultiplier": 10,
+  "defenses": []
+}

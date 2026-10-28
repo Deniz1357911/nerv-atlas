@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Control Center - Master</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root { --primary: #080314; --accent: #00ff66; --seele: #ffcc00; --alert: #ff0055; --defense: #00aaff; }
+        body { font-family: 'Courier New', monospace; background: var(--primary); color: #fff; margin: 0; padding: 20px; font-weight: bold; }
+        .container { max-width: 1400px; margin: 0 auto; background: #120a21; padding: 25px; border-radius: 8px; border: 2px solid var(--accent); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .card { background: #05020c; border: 2px solid #8a2be2; padding: 20px; border-radius: 6px; }
+        #map { width: 100%; height: 500px; border: 2px solid #8a2be2; border-radius: 6px; background: #000; margin-bottom: 15px; z-index: 1; }
+        .toolbar { display: flex; gap: 8px; margin-bottom: 15px; background: #000; padding: 10px; border-radius: 6px; align-items: center; flex-wrap: wrap; }
+        button { background: #8a2be2; color: #fff; border: 1px solid var(--accent); padding: 8px 12px; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit; }
+        button:hover { background: var(--accent); color: #000; }
+        input, textarea, select { padding: 8px; background: #170d2c; border: 1px solid #8a2be2; color: #fff; border-radius: 4px; font-family: inherit; width: 100%; box-sizing: border-box; margin-bottom: 10px; }
+        h3 { color: var(--accent); margin-top: 0; }
+        .login-screen { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; border: 10px solid var(--accent); }
+        .login-box { background: #120a21; padding: 40px; border: 2px solid var(--accent); text-align: center; width: 350px; }
+        .timer-badge { background: #000; border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px; color: var(--accent); font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="login-screen" id="login-screen">
+        <div class="login-box">
+            <h3 style="color:var(--accent);">ADMIN AUTHORIZATION</h3>
+            <input type="password" id="admin-pass" placeholder="Admin Şifresi (munadmin)" style="text-align:center;">
+            <button onclick="checkLogin()">SİSTEME GİRİŞ</button>
+        </div>
+    </div>
+
+    <div class="container" id="admin-app" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0; color:var(--accent);">🛠️ MASTER ADMIN KONTROL MERKEZİ</h2>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <div class="timer-badge" id="live-timer">🕒 SYNC: 00:00:00</div>
+                <a href="index.html" style="color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--accent); border-radius:4px;">⬅️ Gateway</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🗺️ KÜRESEL STRATEJİK ATLAS & HAVA SAVUNMA KONTROLÜ</h3>
+            <div class="toolbar">
+                <button onclick="setMode('nerv')">🟢 NERV HQ</button>
+                <button onclick="setMode('seele')" style="color:var(--seele);">🟡 SEELE Base</button>
+                <button onclick="setMode('angel')" style="color:var(--alert);">🔴 Melek Sinyali</button>
+                <button onclick="setMode('defense')" style="background:var(--defense); color:#000;">🛡️ Savunma Kur</button>
+                <button onclick="setMode('n2')" style="background:var(--alert);">✈️ Bomber Gönder</button>
+                <button onclick="setMode('move_unit')" style="background:#00ffcc; color:#000;">🚀 Sevk Et</button>
+                <button onclick="clearAngel()" style="background:#555;">❌ Meleği Kaldır</button>
+                
+                <label style="color:var(--accent); font-size:12px; margin-left:5px;">Üs:</label>
+                <select id="n2-sender" style="width:100px; margin:0; background:#000; color:var(--accent);">
+                    <option value="nerv">NERV Üssü</option>
+                    <option value="seele">SEELE Üssü</option>
+                </select>
+
+                <select id="defense-faction" style="width:95px; margin:0; background:#000; color:var(--defense);">
+                    <option value="nerv">NERV AA</option>
+                    <option value="seele">SEELE AA</option>
+                </select>
+                <input type="number" id="defense-radius" value="250000" style="width:75px; margin:0;" title="Savunma Yarıçapı">
+                <input type="number" id="n2-radius" value="100000" style="width:75px; margin:0;" title="N2 Yarıçapı">
+
+                <select id="speed-selector" onchange="changeSpeed()" style="width:65px; margin:0; background:#000; color:var(--accent);">
+                    <option value="1">1x</option>
+                    <option value="2">2x</option>
+                    <option value="5">5x</option>
+                    <option value="10">10x</option>
+                </select>
+
+                <input type="text" id="angel-name" value="4th ANGEL: SACHIEL" style="display:none;">
+                <span id="status-msg" style="margin-left:auto; color:var(--accent);">Haritaya tıklayarak işlem yapın.</span>
+            </div>
+            <div id="map"></div>
+            
+            <div class="grid-2" style="margin-top:15px;">
+                <div style="background:#000; padding:12px; border-radius:6px; border:1px solid #8a2be2;">
+                    <h4 style="color:var(--accent); margin-top:0;">🛡️ Yeni Birim Oluştur</h4>
+                    <input type="text" id="unit-name" value="EVA Unit" placeholder="Birim Adı">
+                    
+                    <label style="font-size:12px; color:#aaa;">Birim Türü & Hızı:</label>
+                    <select id="unit-type" onchange="updateDefaultIcon()">
+                        <option value="eva">🤖 EVA Unit (Hız - 1.5)</option>
+                        <option value="navy">🌊 Donanma Filosu (Hız - 0.8)</option>
+                    </select>
+
+                    <label style="font-size:12px; color:#aaa;">İkon Görseli / Yolu:</label>
+                    <input type="text" id="unit-icon-url" value="assets/eva.png">
+                    
+                    <div style="display:flex; gap:5px; margin-bottom:10px;">
+                        <button type="button" onclick="setPresetIcon('assets/eva.png')" style="font-size:10px; padding:4px;">🤖 EVA</button>
+                        <button type="button" onclick="setPresetIcon('assets/navy.png')" style="font-size:10px; padding:4px;">⚓ Donanma</button>
+                        <button type="button" onclick="setPresetIcon('assets/bomber.png')" style="font-size:10px; padding:4px;">✈️ Bomber</button>
+                    </div>
+
+                    <button onclick="spawnUnit()" style="background:var(--accent); color:#000; margin-top:5px;">HARİTAYA BİRİM EKLE</button>
+                </div>
+
+                <div style="background:#000; padding:12px; border-radius:6px; border:1px solid #8a2be2; max-height:220px; overflow-y:auto;">
+                    <h4 style="color:var(--accent); margin-top:0;">📋 Sahadaki Aktif Birimler:</h4>
+                    <div id="admin-units-list"><span style="color:#777; font-size:12px;">Birim bulunmuyor.</span></div>
+                </div>
+            </div>
+
+            <!-- HAVA SAVUNMA SİSTEMLERİ LİSTESİ -->
+            <div style="background:#000; padding:12px; border-radius:6px; border:1px solid var(--defense); margin-top:15px; max-height:160px; overflow-y:auto;">
+                <h4 style="color:var(--defense); margin-top:0;">🛡️ Kurumlu Hava Savunma Sistemleri (AA Listesi):</h4>
+                <div id="admin-defenses-list"><span style="color:#777; font-size:12px;">Aktif hava savunma sistemi yok.</span></div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <!-- NERV KONTROL -->
+            <div class="card">
+                <h3>🟢 NERV OPERASYON KONTROLÜ</h3>
+                <label>Ekonomi, Moral, Savunma (0-10):</label>
+                <div style="display:flex; gap:5px;"><input type="number" id="nerv-eko"><input type="number" id="nerv-mor"><input type="number" id="nerv-sav"></div>
+                <label>22 Katmanlı Zırh Aşımı (0-22):</label><input type="number" id="nerv-layers" min="0" max="22">
+                <label>MAGI Hack Oranları (%):</label>
+                <div style="display:flex; gap:5px;"><input type="number" id="nerv-m1" placeholder="Melchior"><input type="number" id="nerv-m2" placeholder="Balthasar"><input type="number" id="nerv-m3" placeholder="Caspar"></div>
+                
+                <label>Yeni Update Yayınla:</label>
+                <div style="display:flex; gap:5px; margin-bottom:5px;">
+                    <input type="text" id="nerv-edit-time" placeholder="Zaman" style="width:130px; margin:0;">
+                    <input type="text" id="nerv-edit-date" placeholder="Tarih" style="width:160px; margin:0;">
+                </div>
+                <textarea id="nerv-dir" rows="2" placeholder="NERV sistem update metni..."></textarea>
+                <button onclick="saveNervData()">NERV VERİLERİNİ GÜNCELLE</button>
+
+                <div style="margin-top: 15px;">
+                    <h4 style="color:var(--accent); margin-bottom:5px;">Mevcut NERV Update'leri:</h4>
+                    <div id="admin-nerv-updates" style="max-height: 120px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid #8a2be2;"></div>
+                </div>
+
+                <div style="margin-top: 15px;">
+                    <h4 style="color:var(--alert); margin-bottom:5px;">⚠️ N2 Kraterleri & Enkazlar:</h4>
+                    <div id="admin-craters-list" style="max-height: 100px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--alert);"></div>
+                </div>
+                
+                <hr style="border-color:#333; margin:20px 0;">
+                <label style="color:var(--accent);">🔑 NERV Şifre Değiştir:</label>
+                <input type="text" id="new-nerv-pass">
+                <button onclick="updatePassword('nerv')" style="background:#170d2c; border-color:var(--accent);">ŞİFREYİ GÜNCELLE</button>
+            </div>
+
+            <!-- SEELE KONTROL -->
+            <div class="card">
+                <h3>🟡 SEELE KONSEY KONTROLÜ</h3>
+                <label>Finans, İstikrar, Güvenlik (0-10):</label>
+                <div style="display:flex; gap:5px;"><input type="number" id="seele-eko"><input type="number" id="seele-mor"><input type="number" id="seele-sav"></div>
+                
+                <label>Yeni Update Yayınla:</label>
+                <div style="display:flex; gap:5px; margin-bottom:5px;">
+                    <input type="text" id="seele-edit-time" placeholder="Zaman" style="width:130px; margin:0;">
+                    <input type="text" id="seele-edit-date" placeholder="Tarih" style="width:160px; margin:0;">
+                </div>
+                <textarea id="seele-dir" rows="2" placeholder="SEELE sistem update metni..."></textarea>
+                <button onclick="saveSeeleData()" style="background:#33000a; border-color:var(--seele); color:var(--seele);">SEELE VERİLERİNİ GÜNCELLE</button>
+
+                <div style="margin-top: 15px;">
+                    <h4 style="color:var(--seele); margin-bottom:5px;">Mevcut SEELE Update'leri:</h4>
+                    <div id="admin-seele-updates" style="max-height: 120px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--seele);"></div>
+                </div>
+
+                <hr style="border-color:#333; margin:20px 0;">
+                <label style="color:var(--seele);">🔑 SEELE Şifre Değiştir:</label>
+                <input type="text" id="new-seele-pass">
+                <button onclick="updatePassword('seele')" style="background:#33000a; border-color:var(--seele); color:var(--seele);">ŞİFREYİ GÜNCELLE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        let appData = null;
+        let map = null;
+        let markers = {};
+        let craterLayers = [];
+        let defenseLayers = [];
+        let unitMarkers = {};
+        let routeLines = {};
+        let activeMode = 'none';
+        let selectedUnitId = null;
+
+        function setPresetIcon(url) {
+            document.getElementById('unit-icon-url').value = url;
+        }
+
+        function updateDefaultIcon() {
+            const type = document.getElementById('unit-type').value;
+            if(type === 'eva') document.getElementById('unit-icon-url').value = 'assets/eva.png';
+            if(type === 'navy') document.getElementById('unit-icon-url').value = 'assets/navy.png';
+        }
+
+        async function checkLogin() {
+            if (document.getElementById('admin-pass').value === 'munadmin') {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('admin-app').style.display = 'block';
+                await loadData();
+                setInterval(clientSideTick, 100); 
+                setInterval(syncDataToServer, 1000); 
+                setInterval(updateTimer, 1000);
+            } else {
+                alert('Hatalı Şifre!');
+            }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            document.getElementById('live-timer').innerText = `🕒 SYNC: ${now.toLocaleTimeString()}`;
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch('/api/data');
+                appData = await res.json();
+                if(!appData.craters) appData.craters = [];
+                if(!appData.units) appData.units = [];
+                if(!appData.defenses) appData.defenses = [];
+                if(!appData.geo) appData.geo = { nerv: {lat:35, lng:135}, seele: {lat:40, lng:140}, angel: {lat:35.5, lng:139.7} };
+                
+                const now = new Date();
+                document.getElementById('nerv-edit-time').value = now.toLocaleTimeString();
+                document.getElementById('nerv-edit-date').value = now.toISOString().split('T')[0];
+                document.getElementById('seele-edit-time').value = now.toLocaleTimeString();
+                document.getElementById('seele-edit-date').value = now.toISOString().split('T')[0];
+
+                initMap();
+                fillForm();
+            } catch (e) {
+                console.error("Veri yüklenemedi:", e);
+            }
+        }
+
+        // Akıcı Hareket & Çapraz Hava Savunma (Anti-Air) Vuruş Kontrolü Motoru
+        function clientSideTick() {
+            if (!appData || !appData.units) return;
+            const multiplier = appData.speedMultiplier || 1;
+            let moved = false;
+
+            appData.units.forEach(u => {
+                if (u.moving) {
+                    // Çapraz Hava Savunma Kontrolü (Dost ateşi yok: NERV AA sadece SEELE bomber'ı vurur, SEELE AA sadece NERV bomber'ı vurur)
+                    if (u.isN2Mission && appData.defenses) {
+                        for (let def of appData.defenses) {
+                            const isNervBomber = u.name.includes('NERV');
+                            const isSeeleBomber = u.name.includes('SEELE');
+
+                            // Dost ateşi engeli: NERV AA sadece SEELE uçağını, SEELE AA sadece NERV uçağını vurur
+                            if ((def.faction === 'nerv' && isNervBomber) || (def.faction === 'seele' && isSeeleBomber)) {
+                                continue; 
+                            }
+
+                            const pointLatLng = L.latLng(u.lat, u.lng);
+                            const defLatLng = L.latLng(def.lat, def.lng);
+                            const distanceInMeters = pointLatLng.distanceTo(defLatLng);
+
+                            if (distanceInMeters <= def.radius) {
+                                u.destroyed = true;
+                                u.moving = false;
+                                if (!appData.craters) appData.craters = [];
+                                appData.craters.push({
+                                    lat: u.lat,
+                                    lng: u.lng,
+                                    radius: 30000,
+                                    time: new Date().toLocaleTimeString(),
+                                    isShotDown: true
+                                });
+                                break;
+                            }
+                        }
+                    }
+
+                    const dLat = u.destLat - u.lat;
+                    const dLng = u.destLng - u.lng;
+                    const dist = Math.sqrt(dLat * dLat + dLng * dLng);
+                    const step = (u.speed || 1.0) * 0.15 * multiplier;
+
+                    if (dist < step) {
+                        u.lat = u.destLat;
+                        u.lng = u.destLng;
+                        u.moving = false;
+
+                        if (u.isN2Mission && !u.destroyed) {
+                            if (!u.hasDropped) {
+                                if (!appData.craters) appData.craters = [];
+                                appData.craters.push({
+                                    lat: u.lat,
+                                    lng: u.lng,
+                                    radius: u.blastRadius || 100000,
+                                    time: new Date().toLocaleTimeString()
+                                });
+                                u.hasDropped = true;
+                                u.destLat = u.homeLat;
+                                u.destLng = u.homeLng;
+                                u.moving = true;
+                            } else {
+                                u.arrivedHome = true;
+                            }
+                        }
+                        moved = true;
+                    } else {
+                        u.lat += (dLat / dist) * step;
+                        u.lng += (dLng / dist) * step;
+                        moved = true;
+                    }
+                }
+            });
+
+            // Üsse varan veya vurulan birimleri anında listeden düşür
+            if (appData.units.some(u => u.arrivedHome || u.destroyed)) {
+                appData.units = appData.units.filter(u => !u.arrivedHome && !u.destroyed);
+                moved = true;
+            }
+
+            if (moved) {
+                updateMapElements();
+                renderUnitsList();
+                renderCratersList();
+            }
+        }
+
+        async function syncDataToServer() {
+            if (!appData) return;
+            try {
+                await fetch('/api/data', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appData)
+                });
+            } catch (e) {}
+        }
+
+        async function changeSpeed() {
+            if (!appData) return;
+            appData.speedMultiplier = parseInt(document.getElementById('speed-selector').value) || 1;
+            await sendData();
+        }
+
+        function fillForm() {
+            if (!appData) return;
+            const n = appData.nerv_stats;
+            document.getElementById('nerv-eko').value = n.eko;
+            document.getElementById('nerv-mor').value = n.mor;
+            document.getElementById('nerv-sav').value = n.sav;
+            document.getElementById('nerv-layers').value = n.layers;
+            document.getElementById('nerv-m1').value = n.m1;
+            document.getElementById('nerv-m2').value = n.m2;
+            document.getElementById('nerv-m3').value = n.m3;
+
+            const s = appData.seele_stats;
+            document.getElementById('seele-eko').value = s.eko;
+            document.getElementById('seele-mor').value = s.mor;
+            document.getElementById('seele-sav').value = s.sav;
+
+            document.getElementById('speed-selector').value = appData.speedMultiplier || 1;
+            document.getElementById('angel-name').value = appData.geo.angelName || "Angel";
+            document.getElementById('new-nerv-pass').value = appData.passwords.nerv_user;
+            document.getElementById('new-seele-pass').value = appData.passwords.seele_user;
+
+            renderAdminPanels();
+        }
+
+        function renderAdminPanels() {
+            renderAdminUpdates();
+            renderCratersList();
+            renderUnitsList();
+            renderDefensesList();
+        }
+
+        function renderAdminUpdates() {
+            let nHtml = '';
+            if (appData.nerv_items) {
+                appData.nerv_items.forEach((item, i) => {
+                    nHtml += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(138,43,226,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
+                        <span><b>[${item.date || ''} ${item.time}]</b> ${item.text}</span>
+                        <button onclick="deleteItem('nerv', ${i})" style="background:var(--alert); padding:1px 6px; font-size:10px; margin:0;">SİL</button>
+                    </div>`;
+                });
+            }
+            document.getElementById('admin-nerv-updates').innerHTML = nHtml || '<span style="color:#777; font-size:12px;">Yok.</span>';
+
+            let sHtml = '';
+            if (appData.seele_items) {
+                appData.seele_items.forEach((item, i) => {
+                    sHtml += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,204,0,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
+                        <span><b>[${item.date || ''} ${item.time}]</b> ${item.text}</span>
+                        <button onclick="deleteItem('seele', ${i})" style="background:var(--alert); padding:1px 6px; font-size:10px; margin:0;">SİL</button>
+                    </div>`;
+                });
+            }
+            document.getElementById('admin-seele-updates').innerHTML = sHtml || '<span style="color:#777; font-size:12px;">Yok.</span>';
+        }
+
+        function renderCratersList() {
+            let html = '';
+            if (appData.craters && appData.craters.length > 0) {
+                appData.craters.forEach((c, index) => {
+                    html += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,0,85,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
+                        <span><b>[${c.time}]</b> ${c.isShotDown ? '💥 Bomber Vuruldu (Enkaz)' : '☢️ N2 Krater'}</span>
+                        <button onclick="deleteCrater(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0; border:none;">SİL</button>
+                    </div>`;
+                });
+            } else {
+                html = '<span style="color:#777; font-size:12px;">Krater veya enkaz yok.</span>';
+            }
+            document.getElementById('admin-craters-list').innerHTML = html;
+        }
+
+        function renderDefensesList() {
+            let html = '';
+            if (appData.defenses && appData.defenses.length > 0) {
+                appData.defenses.forEach((d, index) => {
+                    html += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,170,255,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
+                        <span><b>🛡️ ${d.faction.toUpperCase()} AA</b> (${Math.round(d.radius/1000)} km)</span>
+                        <button onclick="deleteDefense(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0; border:none;">SİL</button>
+                    </div>`;
+                });
+            } else {
+                html = '<span style="color:#777; font-size:12px;">Aktif hava savunma sistemi yok.</span>';
+            }
+            document.getElementById('admin-defenses-list').innerHTML = html;
+        }
+
+        async function deleteCrater(index) {
+            appData.craters.splice(index, 1);
+            await sendData();
+            updateMapElements();
+            renderCratersList();
+        }
+
+        async function deleteDefense(index) {
+            appData.defenses.splice(index, 1);
+            await sendData();
+            updateMapElements();
+            renderDefensesList();
+        }
+
+        async function deleteItem(type, index) {
+            if(type === 'nerv') appData.nerv_items.splice(index, 1);
+            else appData.seele_items.splice(index, 1);
+            await sendData();
+            renderAdminUpdates();
+        }
+
+        function renderUnitsList() {
+            let html = '';
+            if (appData.units && appData.units.length > 0) {
+                appData.units.forEach((u, index) => {
+                    const isSelected = selectedUnitId === u.id;
+                    html += `<div style="display:flex; justify-content:space-between; align-items:center; background:${isSelected?'rgba(0,255,102,0.3)':'rgba(138,43,226,0.15)'}; padding:5px 8px; margin-bottom:4px; font-size:12px; border:1px solid ${isSelected?'var(--accent)':'transparent'};">
+                        <span><b>${u.name}</b> (${u.moving ? 'Hareket Halinde 🚀' : 'Sabit 🟢'})</span>
+                        <div>
+                            <button onclick="selectUnit('${u.id}')" style="background:${isSelected?'var(--accent)':'#8a2be2'}; color:${isSelected?'#000':'#fff'}; padding:2px 6px; font-size:10px; margin-right:4px;">${isSelected?'SEÇİLDİ':'SEÇ & SEVK'}</button>
+                            <button onclick="deleteUnit(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0;">SİL</button>
+                        </div>
+                    </div>`;
+                });
+            } else {
+                html = '<span style="color:#777; font-size:12px;">Sahada aktif birim yok.</span>';
+            }
+            document.getElementById('admin-units-list').innerHTML = html;
+        }
+
+        function selectUnit(id) {
+            selectedUnitId = id;
+            renderUnitsList();
+            document.getElementById('status-msg').innerText = `Birim seçildi! Haritada gitmesini istediğiniz yere tıklayın.`;
+            activeMode = 'move_unit';
+        }
+
+        async function spawnUnit() {
+            if (!appData) return;
+            if (!appData.units) appData.units = [];
+
+            const name = document.getElementById('unit-name').value.trim() || 'EVA Unit';
+            const type = document.getElementById('unit-type').value;
+            const iconUrl = document.getElementById('unit-icon-url').value.trim() || 'assets/eva.png';
+            
+            let speed = type === 'navy' ? 0.8 : 1.5;
+            const center = map.getCenter();
+            
+            appData.units.push({
+                id: 'unit_' + Date.now(),
+                name: name,
+                type: type,
+                iconUrl: iconUrl,
+                lat: center.lat,
+                lng: center.lng,
+                destLat: center.lat,
+                destLng: center.lng,
+                speed: speed,
+                moving: false
+            });
+            await sendData();
+            updateMapElements();
+            renderUnitsList();
+        }
+
+        async function deleteUnit(index) {
+            appData.units.splice(index, 1);
+            await sendData();
+            updateMapElements();
+            renderUnitsList();
+        }
+
+        function initMap() {
+            if (map || !appData) return;
+            map = L.map('map').setView([45.0, 75.0], 3);
+            L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 16,
+                attribution: 'Esri'
+            }).addTo(map);
+
+            const nervIcon = L.icon({ iconUrl: 'assets/nerv_logo.png', iconSize: [50, 50], iconAnchor: [25, 25] });
+            const seeleIcon = L.icon({ iconUrl: 'assets/seele_logo.png', iconSize: [50, 50], iconAnchor: [25, 25] });
+            const angelIcon = L.icon({ iconUrl: 'assets/angel_icon.png', iconSize: [54, 54], iconAnchor: [27, 27], popupAnchor: [0, -27] });
+
+            const g = appData.geo;
+            markers.nerv = L.marker([g.nerv.lat, g.nerv.lng], { draggable: true, icon: nervIcon }).addTo(map).bindPopup('NERV HQ');
+            markers.seele = L.marker([g.seele.lat, g.seele.lng], { draggable: true, icon: seeleIcon }).addTo(map).bindPopup('SEELE Base');
+            markers.angel = L.marker([g.angel.lat, g.angel.lng], { draggable: true, icon: angelIcon }).addTo(map).bindPopup(g.angelName);
+
+            if (!g.angelActive) markers.angel.setOpacity(0);
+
+            map.on('click', async function(e) {
+                if (!appData) return;
+                if (!appData.units) appData.units = [];
+                if (!appData.craters) appData.craters = [];
+                if (!appData.defenses) appData.defenses = [];
+                if (!appData.geo) appData.geo = { nerv: e.latlng, seele: e.latlng, angel: e.latlng };
+
+                if (activeMode === 'nerv') {
+                    markers.nerv.setLatLng(e.latlng);
+                } else if (activeMode === 'seele') {
+                    markers.seele.setLatLng(e.latlng);
+                } else if (activeMode === 'angel') {
+                    appData.geo.angelName = document.getElementById('angel-name').value;
+                    markers.angel.setLatLng(e.latlng).setOpacity(1).bindPopup(appData.geo.angelName);
+                } else if (activeMode === 'defense') {
+                    const faction = document.getElementById('defense-faction').value;
+                    const radius = parseInt(document.getElementById('defense-radius').value) || 250000;
+                    appData.defenses.push({
+                        lat: e.latlng.lat,
+                        lng: e.latlng.lng,
+                        radius: radius,
+                        faction: faction
+                    });
+                    document.getElementById('status-msg').innerText = `${faction.toUpperCase()} Hava Savunma Sistemi kuruldu!`;
+                } else if (activeMode === 'n2') {
+                    const sender = document.getElementById('n2-sender').value;
+                    const startPos = sender === 'nerv' ? appData.geo.nerv : appData.geo.seele;
+                    const radius = parseInt(document.getElementById('n2-radius').value) || 100000;
+
+                    appData.units.push({
+                        id: 'n2_bomber_' + Date.now(),
+                        name: `✈️ N2 Bomber (${sender.toUpperCase()})`,
+                        type: 'transport',
+                        iconUrl: 'assets/bomber.png',
+                        lat: startPos.lat,
+                        lng: startPos.lng,
+                        destLat: e.latlng.lat,
+                        destLng: e.latlng.lng,
+                        speed: 2.0,
+                        moving: true,
+                        isN2Mission: true,
+                        homeLat: startPos.lat,
+                        homeLng: startPos.lng,
+                        blastRadius: radius
+                    });
+                    document.getElementById('status-msg').innerText = `N2 Bomber ${sender.toUpperCase()} üssünden hedefe doğru havalandı!`;
+                } else if (activeMode === 'move_unit' && selectedUnitId) {
+                    const u = appData.units.find(item => item.id === selectedUnitId);
+                    if (u) {
+                        u.destLat = e.latlng.lat;
+                        u.destLng = e.latlng.lng;
+                        u.moving = true;
+                        document.getElementById('status-msg').innerText = `${u.name} hedefe doğru yola çıktı!`;
+                    }
+                }
+                activeMode = 'none';
+                await saveGeoAndSync();
+                updateMapElements();
+                renderUnitsList();
+                renderDefensesList();
+            });
+
+            markers.nerv.on('dragend', saveGeoAndSync);
+            markers.seele.on('dragend', saveGeoAndSync);
+            markers.angel.on('dragend', saveGeoAndSync);
+
+            updateMapElements();
+        }
+
+        function updateMapElements() {
+            if (!map || !appData) return;
+            const g = appData.geo;
+            if(markers.nerv) markers.nerv.setLatLng([g.nerv.lat, g.nerv.lng]);
+            if(markers.seele) markers.seele.setLatLng([g.seele.lat, g.seele.lng]);
+            if(markers.angel) {
+                markers.angel.setLatLng([g.angel.lat, g.angel.lng]);
+                markers.angel.setOpacity(g.angelActive ? 1 : 0);
+                markers.angel.bindPopup(g.angelName);
+            }
+            renderCratersOnMap();
+            renderDefensesOnMap();
+            renderUnitsOnMap();
+        }
+
+        function renderCratersOnMap() {
+            craterLayers.forEach(l => map.removeLayer(l));
+            craterLayers = [];
+            if (appData.craters) {
+                appData.craters.forEach(c => {
+                    let color = c.isShotDown ? '#00aaff' : '#ff0055';
+                    let title = c.isShotDown ? '💥 BOMBER VURULDU (Enkaz)' : `☢️ N2 CRATER (${c.time})`;
+                    const circle = L.circle([c.lat, c.lng], { radius: c.radius, color: color, fillColor: color, fillOpacity: 0.4, weight: 2 }).addTo(map).bindPopup(title);
+                    craterLayers.push(circle);
+                });
+            }
+        }
+
+        function renderDefensesOnMap() {
+            defenseLayers.forEach(l => map.removeLayer(l));
+            defenseLayers = [];
+            if (appData.defenses) {
+                appData.defenses.forEach(d => {
+                    let color = d.faction === 'nerv' ? '#00ff66' : '#ffcc00';
+                    const circle = L.circle([d.lat, d.lng], { radius: d.radius, color: color, fillColor: '#00aaff', fillOpacity: 0.1, weight: 2, dashArray: '4, 8', interactive: false }).addTo(map);
+                    defenseLayers.push(circle);
+                });
+            }
+        }
+
+        function renderUnitsOnMap() {
+            if (!map) return;
+            Object.values(unitMarkers).forEach(m => map.removeLayer(m));
+            unitMarkers = {};
+
+            Object.values(routeLines).forEach(l => map.removeLayer(l));
+            routeLines = {};
+
+            if (appData.units) {
+                appData.units.forEach(u => {
+                    let uIcon;
+                    if (u.iconUrl && u.iconUrl.trim() !== '') {
+                        uIcon = L.icon({
+                            iconUrl: u.iconUrl,
+                            iconSize: [42, 42],
+                            iconAnchor: [21, 21]
+                        });
+                    } else {
+                        uIcon = L.divIcon({
+                            html: `<div style="background:#00ff66; color:#000; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border:2px solid #fff;">✈️</div>`,
+                            iconSize: [30, 30],
+                            iconAnchor: [15, 15]
+                        });
+                    }
+
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>${u.name}</b><br>Status: ${u.moving ? 'In Flight / Mission 🚀' : 'Stationary 🟢'}`);
+                    unitMarkers[u.id] = marker;
+
+                    if (u.moving && u.destLat && u.destLng) {
+                        const line = L.polyline([[u.lat, u.lng], [u.destLat, u.destLng]], {
+                            color: u.isN2Mission ? '#ff0055' : '#00ff66',
+                            weight: 2,
+                            dashArray: '5, 10',
+                            opacity: 0.7
+                        }).addTo(map);
+                        routeLines[u.id] = line;
+                    }
+                });
+            }
+        }
+
+        function setMode(mode) {
+            activeMode = mode;
+            if(mode !== 'move_unit') selectedUnitId = null;
+            document.getElementById('status-msg').innerText = `Mod: ${mode.toUpperCase()} - Haritaya tıklayın.`;
+            renderUnitsList();
+        }
+
+        function clearAngel() {
+            markers.angel.setOpacity(0);
+            saveGeoAndSync();
+        }
+
+        async function saveGeoAndSync() {
+            appData.geo.nerv = markers.nerv.getLatLng();
+            appData.geo.seele = markers.seele.getLatLng();
+            appData.geo.angel = markers.angel.getLatLng();
+            appData.geo.angelActive = markers.angel.options.opacity > 0;
+            appData.geo.angelName = document.getElementById('angel-name').value;
+            await sendData();
+        }
+
+        async function saveNervData() {
+            appData.nerv_stats.eko = parseInt(document.getElementById('nerv-eko').value);
+            appData.nerv_stats.mor = parseInt(document.getElementById('nerv-mor').value);
+            appData.nerv_stats.sav = parseInt(document.getElementById('nerv-sav').value);
+            appData.nerv_stats.layers = parseInt(document.getElementById('nerv-layers').value);
+            appData.nerv_stats.m1 = parseInt(document.getElementById('nerv-m1').value);
+            appData.nerv_stats.m2 = parseInt(document.getElementById('nerv-m2').value);
+            appData.nerv_stats.m3 = parseInt(document.getElementById('nerv-m3').value);
+            
+            const dir = document.getElementById('nerv-dir').value.trim();
+            const customTime = document.getElementById('nerv-edit-time').value.trim();
+            const customDate = document.getElementById('nerv-edit-date').value.trim();
+
+            if(dir) { 
+                appData.nerv_items.unshift({ 
+                    date: customDate || new Date().toISOString().split('T')[0],
+                    time: customTime || new Date().toLocaleTimeString(), 
+                    text: dir 
+                }); 
+                document.getElementById('nerv-dir').value = ''; 
+            }
+            await sendData();
+            renderAdminUpdates();
+            alert('NERV Güncellendi!');
+        }
+
+        async function saveSeeleData() {
+            appData.seele_stats.eko = parseInt(document.getElementById('seele-eko').value);
+            appData.seele_stats.mor = parseInt(document.getElementById('seele-mor').value);
+            appData.seele_stats.sav = parseInt(document.getElementById('seele-sav').value);
+            
+            const dir = document.getElementById('seele-dir').value.trim();
+            const customTime = document.getElementById('seele-edit-time').value.trim();
+            const customDate = document.getElementById('seele-edit-date').value.trim();
+
+            if(dir) { 
+                appData.seele_items.unshift({ 
+                    date: customDate || new Date().toISOString().split('T')[0],
+                    time: customTime || new Date().toLocaleTimeString(), 
+                    text: dir 
+                }); 
+                document.getElementById('seele-dir').value = ''; 
+            }
+            await sendData();
+            renderAdminUpdates();
+            alert('SEELE Güncellendi!');
+        }
+
+        async function updatePassword(type) {
+            if(type === 'nerv') appData.passwords.nerv_user = document.getElementById('new-nerv-pass').value;
+            else appData.passwords.seele_user = document.getElementById('new-seele-pass').value;
+            await sendData();
+            alert('Şifre Değiştirildi!');
+        }
+
+        async function sendData() {
+            await fetch('/api/data', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(appData)
+            });
+        }
+    </script>
+</body>
+</html>

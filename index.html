@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>NERV / SEELE Gateway</title>
+    <style>
+        :root { --primary: #120a21; --secondary: #21153b; --accent: #00ff66; --text: #ffffff; --orange: #ff6600; }
+        body { font-family: 'Courier New', monospace; background-color: var(--primary); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .gateway-container { text-align: center; background-color: var(--secondary); padding: 40px; border-radius: 12px; border: 3px solid var(--accent); box-shadow: 0 0 30px rgba(138, 43, 226, 0.5); width: 450px; }
+        h1 { font-size: 24px; color: var(--accent); letter-spacing: 3px; margin-bottom: 25px; }
+        .btn-group { display: flex; flex-direction: column; gap: 12px; }
+        .btn { display: block; padding: 14px; font-size: 18px; font-weight: 900; text-decoration: none; border-radius: 6px; border: 2px solid; transition: all 0.3s ease; font-family: inherit; letter-spacing: 2px; text-align: center; box-sizing: border-box; }
+        .btn-nerv { background-color: #170d2c; color: var(--accent); border-color: var(--accent); }
+        .btn-nerv:hover { background-color: var(--accent); color: #000; }
+        .btn-seele { background-color: #170d2c; color: var(--orange); border-color: var(--orange); }
+        .btn-seele:hover { background-color: var(--orange); color: #000; }
+        .btn-admin { background-color: #170d2c; color: #ff0055; border-color: #ff0055; }
+        .btn-admin:hover { background-color: #ff0055; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="gateway-container">
+        <h1>SYSTEM GATEWAY</h1>
+        <div class="btn-group">
+            <a href="nerv.html" class="btn btn-nerv">NERV COMMAND (DELEGATE)</a>
+            <a href="seele.html" class="btn btn-seele">SEELE COUNCIL (DELEGATE)</a>
+            <a href="admin_map.html" class="btn btn-admin">ADMIN CONTROL CENTER</a>
+        </div>
+    </div>
+</body>
+</html>

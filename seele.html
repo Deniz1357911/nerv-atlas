@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>SEELE Council Portal</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        :root { --primary: #080314; --accent: #ffcc00; --nerv: #00ff66; --alert: #ff0055; }
+        body { font-family: 'Courier New', monospace; background: var(--primary); color: #fff; margin: 0; padding: 20px; font-weight: bold; }
+        .container { max-width: 1400px; margin: 0 auto; background: #120a21; padding: 25px; border-radius: 8px; border: 2px solid var(--accent); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .card { background: #05020c; border: 2px solid #8a2be2; padding: 20px; border-radius: 6px; }
+        #map { width: 100%; height: 450px; border: 2px solid #8a2be2; border-radius: 6px; background: #000; margin-bottom: 15px; }
+        .stat-box { display: flex; justify-content: space-between; background: #000; padding: 10px; margin-bottom: 8px; border-radius: 4px; border: 1px solid rgba(255,204,0,0.3); }
+        .login-screen { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; border: 10px solid var(--accent); }
+        .login-box { background: #120a21; padding: 40px; border: 2px solid var(--accent); text-align: center; width: 350px; }
+        input { padding: 8px; background: #170d2c; border: 1px solid #8a2be2; color: #fff; border-radius: 4px; font-family: inherit; width: 100%; box-sizing: border-box; margin-bottom: 10px; text-align: center; }
+        button { background: #33000a; color: var(--accent); border: 1px solid var(--accent); padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit; width: 100%; }
+        button:hover { background: var(--accent); color: #000; }
+    </style>
+</head>
+<body>
+    <div class="login-screen" id="login-screen">
+        <div class="login-box">
+            <h3 style="color:var(--accent);">SEELE AUTHORIZATION</h3>
+            <input type="password" id="seele-pass" placeholder="SEELE Şifresi">
+            <button onclick="checkLogin()">GİRİŞ YAP</button>
+        </div>
+    </div>
+
+    <div class="container" id="seele-app" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <h2 style="margin:0; color:var(--accent);">🟡 SEELE SOUND ONLY COUNCIL PORTAL</h2>
+            <a href="index.html" style="color:var(--accent); text-decoration:none;">⬅️ Gateway</a>
+        </div>
+
+        <div class="card">
+            <h3>🗺️ TACTICAL GEOSPATIAL ATLAS (SEELE)</h3>
+            <div id="map"></div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>📊 SEELE STRATEGIC METRICS</h3>
+                <div class="stat-box"><span>Finans:</span> <span id="s-eko">-</span></div>
+                <div class="stat-box"><span>İstikrar:</span> <span id="s-mor">-</span></div>
+                <div class="stat-box"><span>Güvenlik:</span> <span id="s-sav">-</span></div>
+            </div>
+
+            <div class="card">
+                <h3>📡 SEELE OPERATIONAL UPDATES</h3>
+                <div id="seele-updates-container" style="max-height: 250px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--seele);">
+                    <span style="color:#555;">Yükleniyor...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        let appData = null;
+        let map = null;
+        let markers = {};
+        let craterLayers = [];
+        let unitMarkers = {};
+
+        async function checkLogin() {
+            const res = await fetch('/api/data');
+            appData = await res.json();
+            const pass = document.getElementById('seele-pass').value;
+
+            if (pass === appData.passwords.seele_user) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('seele-app').style.display = 'block';
+                initMap();
+                updateUI();
+                setInterval(pollData, 1000);
+            } else {
+                alert('Geçersiz SEELE Şifresi!');
+            }
+        }
+
+        async function pollData() {
+            try {
+                const res = await fetch('/api/data');
+                appData = await res.json();
+                updateUI();
+            } catch (e) {}
+        }
+
+        function initMap() {
+            if (map || !appData) return;
+            map = L.map('map').setView([45.0, 75.0], 3);
+            L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+                maxZoom: 16,
+                attribution: 'Esri'
+            }).addTo(map);
+
+            const nervIcon = L.icon({ iconUrl: 'assets/nerv_logo.png', iconSize: [50, 50], iconAnchor: [25, 25] });
+            const seeleIcon = L.icon({ iconUrl: 'assets/seele_logo.png', iconSize: [50, 50], iconAnchor: [25, 25] });
+            const angelIcon = L.icon({ iconUrl: 'assets/angel_icon.png', iconSize: [54, 54], iconAnchor: [27, 27], popupAnchor: [0, -27] });
+
+            const g = appData.geo;
+            markers.nerv = L.marker([g.nerv.lat, g.nerv.lng], { icon: nervIcon }).addTo(map).bindPopup('NERV HQ');
+            markers.seele = L.marker([g.seele.lat, g.seele.lng], { icon: seeleIcon }).addTo(map).bindPopup('SEELE Base');
+            markers.angel = L.marker([g.angel.lat, g.angel.lng], { icon: angelIcon }).addTo(map).bindPopup(g.angelName);
+
+            if (!g.angelActive) markers.angel.setOpacity(0);
+            updateUI();
+        }
+
+        function updateUI() {
+            if (!appData) return;
+            const s = appData.seele_stats;
+            document.getElementById('s-eko').innerText = s.eko;
+            document.getElementById('s-mor').innerText = s.mor;
+            document.getElementById('s-sav').innerText = s.sav;
+
+            const g = appData.geo;
+            if(markers.nerv) markers.nerv.setLatLng([g.nerv.lat, g.nerv.lng]);
+            if(markers.seele) markers.seele.setLatLng([g.seele.lat, g.seele.lng]);
+            if(markers.angel) {
+                markers.angel.setLatLng([g.angel.lat, g.angel.lng]);
+                markers.angel.setOpacity(g.angelActive ? 1 : 0);
+                markers.angel.bindPopup(g.angelName);
+            }
+            renderCraters();
+            renderUnitsOnMap();
+
+            let html = '';
+            if (appData.seele_items && appData.seele_items.length > 0) {
+                appData.seele_items.forEach(item => {
+                    html += `<div style="background:rgba(255,204,0,0.15); padding:8px; margin-bottom:6px; border-radius:4px; font-size:13px;">
+                        <b style="color:var(--accent);">[${item.time}]</b> ${item.text}
+                    </div>`;
+                });
+            } else {
+                html = '<span style="color:#777; font-size:12px;">Güncel update yok.</span>';
+            }
+            document.getElementById('seele-updates-container').innerHTML = html;
+        }
+
+        function renderCraters() {
+            if (!map) return;
+            craterLayers.forEach(layer => map.removeLayer(layer));
+            craterLayers = [];
+
+            if (appData && appData.craters) {
+                appData.craters.forEach(c => {
+                    const circle = L.circle([c.lat, c.lng], {
+                        radius: c.radius,
+                        color: '#ff0055',
+                        fillColor: '#ff0055',
+                        fillOpacity: 0.4,
+                        weight: 2
+                    }).addTo(map).bindPopup(`☢️ N2 BOMB CRATER<br>Impact Time: ${c.time}`);
+                    craterLayers.push(circle);
+                });
+            }
+        }
+
+        function renderUnitsOnMap() {
+            if (!map) return;
+            Object.values(unitMarkers).forEach(m => map.removeLayer(m));
+            unitMarkers = {};
+
+            if (appData.units) {
+                appData.units.forEach(u => {
+                    let uIcon;
+                    if (u.iconUrl && u.iconUrl.trim() !== '') {
+                        uIcon = L.icon({
+                            iconUrl: u.iconUrl,
+                            iconSize: [42, 42],
+                            iconAnchor: [21, 21]
+                        });
+                    } else {
+                        uIcon = L.divIcon({
+                            html: `<div style="background:#00ff66; color:#000; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border:2px solid #fff;">✈️</div>`,
+                            iconSize: [30, 30],
+                            iconAnchor: [15, 15]
+                        });
+                    }
+
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>${u.name}</b><br>Status: ${u.moving ? 'In Flight / Mission 🚀' : 'Stationary 🟢'}`);
+                    unitMarkers[u.id] = marker;
+                });
+            }
+        }
+    </script>
+</body>
+</html>
