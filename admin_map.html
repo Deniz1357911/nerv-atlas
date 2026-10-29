@@ -24,31 +24,31 @@
 <body>
     <div class="login-screen" id="login-screen">
         <div class="login-box">
-            <h3 style="color:var(--accent);">ADMIN AUTHORIZATION</h3>
-            <input type="password" id="admin-pass" placeholder="Admin Şifresi (munadmin)" style="text-align:center;">
-            <button onclick="checkLogin()">SİSTEME GİRİŞ</button>
+            <h3 style="color:var(--accent);">ADMIN Giriş</h3>
+            <input type="password" id="admin-pass" placeholder="Admin Şifresi" style="text-align:center;">
+            <button onclick="checkLogin()">Giriş</button>
         </div>
     </div>
 
     <div class="container" id="admin-app" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0; color:var(--accent);">🛠️ MASTER ADMIN KONTROL MERKEZİ</h2>
+            <h2 style="margin:0; color:var(--accent);">🛠️</h2>
             <div style="display:flex; gap:10px; align-items:center;">
                 <div class="timer-badge" id="live-timer">🕒 SYNC: 00:00:00</div>
-                <a href="index.html" style="color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--accent); border-radius:4px;">⬅️ Gateway</a>
+                <a href="index.html" style="color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--accent); border-radius:4px;">⬅️</a>
             </div>
         </div>
 
         <div class="card">
-            <h3>🗺️ KÜRESEL STRATEJİK ATLAS & HAVA SAVUNMA KONTROLÜ</h3>
+            <h3>🗺️</h3>
             <div class="toolbar">
-                <button onclick="setMode('nerv')">🟢 NERV HQ</button>
-                <button onclick="setMode('seele')" style="color:var(--seele);">🟡 SEELE Base</button>
-                <button onclick="setMode('angel')" style="color:var(--alert);">🔴 Melek Sinyali</button>
-                <button onclick="setMode('defense')" style="background:var(--defense); color:#000;">🛡️ Savunma Kur</button>
-                <button onclick="setMode('n2')" style="background:var(--alert);">✈️ Bomber Gönder</button>
+                <button onclick="setMode('nerv')">NERV HQ</button>
+                <button onclick="setMode('seele')" style="color:var(--seele);">SEELE Base</button>
+                <button onclick="setMode('angel')" style="color:var(--alert);">Melek Sinyali</button>
+                <button onclick="setMode('defense')" style="background:var(--defense); color:#000;">AA kur</button>
+                <button onclick="setMode('n2')" style="background:var(--alert);">N2 bomber</button>
                 <button onclick="setMode('move_unit')" style="background:#00ffcc; color:#000;">🚀 Sevk Et</button>
-                <button onclick="clearAngel()" style="background:#555;">❌ Meleği Kaldır</button>
+                <button onclick="clearAngel()" style="background:#555;">Meleği Sil</button>
                 
                 <label style="color:var(--accent); font-size:12px; margin-left:5px;">Üs:</label>
                 <select id="n2-sender" style="width:100px; margin:0; background:#000; color:var(--accent);">
@@ -60,7 +60,7 @@
                     <option value="nerv">NERV AA</option>
                     <option value="seele">SEELE AA</option>
                 </select>
-                <input type="number" id="defense-radius" value="250000" style="width:75px; margin:0;" title="Savunma Yarıçapı">
+                <input type="number" id="defense-radius" value="250000" style="width:75px; margin:0;" title="AA Yarıçapı">
                 <input type="number" id="n2-radius" value="100000" style="width:75px; margin:0;" title="N2 Yarıçapı">
 
                 <select id="speed-selector" onchange="changeSpeed()" style="width:65px; margin:0; background:#000; color:var(--accent);">
@@ -77,44 +77,48 @@
             
             <div class="grid-2" style="margin-top:15px;">
                 <div style="background:#000; padding:12px; border-radius:6px; border:1px solid #8a2be2;">
-                    <h4 style="color:var(--accent); margin-top:0;">🛡️ Yeni Birim Oluştur</h4>
+                    <h4 style="color:var(--accent); margin-top:0;">🛡️ Yeni Taraflı Birim Oluştur</h4>
                     <input type="text" id="unit-name" value="EVA Unit" placeholder="Birim Adı">
                     
+                    <label style="font-size:12px; color:#aaa;">Taraf:</label>
+                    <select id="unit-faction">
+                        <option value="nerv">NERV</option>
+                        <option value="seele">SEELE</option>
+                    </select>
+
                     <label style="font-size:12px; color:#aaa;">Birim Türü & Hızı:</label>
                     <select id="unit-type" onchange="updateDefaultIcon()">
-                        <option value="eva">🤖 EVA Unit (Hız - 1.5)</option>
-                        <option value="navy">🌊 Donanma Filosu (Hız - 0.8)</option>
+                        <option value="eva">EVA Unit (Hız - 1.5)</option>
+                        <option value="navy">Donanma Filosu (Hız - 0.8)</option>
                     </select>
 
                     <label style="font-size:12px; color:#aaa;">İkon Görseli / Yolu:</label>
                     <input type="text" id="unit-icon-url" value="assets/eva.png">
                     
                     <div style="display:flex; gap:5px; margin-bottom:10px;">
-                        <button type="button" onclick="setPresetIcon('assets/eva.png')" style="font-size:10px; padding:4px;">🤖 EVA</button>
-                        <button type="button" onclick="setPresetIcon('assets/navy.png')" style="font-size:10px; padding:4px;">⚓ Donanma</button>
-                        <button type="button" onclick="setPresetIcon('assets/bomber.png')" style="font-size:10px; padding:4px;">✈️ Bomber</button>
+                        <button type="button" onclick="setPresetIcon('assets/eva.png')" style="font-size:10px; padding:4px;">EVA</button>
+                        <button type="button" onclick="setPresetIcon('assets/navy.png')" style="font-size:10px; padding:4px;">Donanma</button>
+                        <button type="button" onclick="setPresetIcon('assets/bomber.png')" style="font-size:10px; padding:4px;">Bomber</button>
                     </div>
 
                     <button onclick="spawnUnit()" style="background:var(--accent); color:#000; margin-top:5px;">HARİTAYA BİRİM EKLE</button>
                 </div>
 
                 <div style="background:#000; padding:12px; border-radius:6px; border:1px solid #8a2be2; max-height:220px; overflow-y:auto;">
-                    <h4 style="color:var(--accent); margin-top:0;">📋 Sahadaki Aktif Birimler:</h4>
+                    <h4 style="color:var(--accent); margin-top:0;">Sahadaki Aktif Birimler:</h4>
                     <div id="admin-units-list"><span style="color:#777; font-size:12px;">Birim bulunmuyor.</span></div>
                 </div>
             </div>
 
-            <!-- HAVA SAVUNMA SİSTEMLERİ LİSTESİ -->
             <div style="background:#000; padding:12px; border-radius:6px; border:1px solid var(--defense); margin-top:15px; max-height:160px; overflow-y:auto;">
-                <h4 style="color:var(--defense); margin-top:0;">🛡️ Kurumlu Hava Savunma Sistemleri (AA Listesi):</h4>
+                <h4 style="color:var(--defense); margin-top:0;">Kurulu Hava Savunma Sistemleri(AA Listesi):</h4>
                 <div id="admin-defenses-list"><span style="color:#777; font-size:12px;">Aktif hava savunma sistemi yok.</span></div>
             </div>
         </div>
 
         <div class="grid-2">
-            <!-- NERV KONTROL -->
             <div class="card">
-                <h3>🟢 NERV OPERASYON KONTROLÜ</h3>
+                <h3>NERV OPERASYON KONTROLÜ</h3>
                 <label>Ekonomi, Moral, Savunma (0-10):</label>
                 <div style="display:flex; gap:5px;"><input type="number" id="nerv-eko"><input type="number" id="nerv-mor"><input type="number" id="nerv-sav"></div>
                 <label>22 Katmanlı Zırh Aşımı (0-22):</label><input type="number" id="nerv-layers" min="0" max="22">
@@ -135,19 +139,18 @@
                 </div>
 
                 <div style="margin-top: 15px;">
-                    <h4 style="color:var(--alert); margin-bottom:5px;">⚠️ N2 Kraterleri & Enkazlar:</h4>
+                    <h4 style="color:var(--alert); margin-bottom:5px;">N2 Kraterleri & Enkazlar:</h4>
                     <div id="admin-craters-list" style="max-height: 100px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--alert);"></div>
                 </div>
                 
                 <hr style="border-color:#333; margin:20px 0;">
-                <label style="color:var(--accent);">🔑 NERV Şifre Değiştir:</label>
+                <label style="color:var(--accent);">NERV Şifre Değiştir:</label>
                 <input type="text" id="new-nerv-pass">
                 <button onclick="updatePassword('nerv')" style="background:#170d2c; border-color:var(--accent);">ŞİFREYİ GÜNCELLE</button>
             </div>
 
-            <!-- SEELE KONTROL -->
             <div class="card">
-                <h3>🟡 SEELE KONSEY KONTROLÜ</h3>
+                <h3>SEELE KONSEY KONTROLÜ</h3>
                 <label>Finans, İstikrar, Güvenlik (0-10):</label>
                 <div style="display:flex; gap:5px;"><input type="number" id="seele-eko"><input type="number" id="seele-mor"><input type="number" id="seele-sav"></div>
                 
@@ -165,7 +168,7 @@
                 </div>
 
                 <hr style="border-color:#333; margin:20px 0;">
-                <label style="color:var(--seele);">🔑 SEELE Şifre Değiştir:</label>
+                <label style="color:var(--seele);">SEELE Şifre Değiştir:</label>
                 <input type="text" id="new-seele-pass">
                 <button onclick="updatePassword('seele')" style="background:#33000a; border-color:var(--seele); color:var(--seele);">ŞİFREYİ GÜNCELLE</button>
             </div>
@@ -209,7 +212,7 @@
 
         function updateTimer() {
             const now = new Date();
-            document.getElementById('live-timer').innerText = `🕒 SYNC: ${now.toLocaleTimeString()}`;
+            document.getElementById('live-timer').innerText = `🕒: ${now.toLocaleTimeString()}`;
         }
 
         async function loadData() {
@@ -234,7 +237,6 @@
             }
         }
 
-        // Akıcı Hareket & Çapraz Hava Savunma (Anti-Air) Vuruş Kontrolü Motoru
         function clientSideTick() {
             if (!appData || !appData.units) return;
             const multiplier = appData.speedMultiplier || 1;
@@ -242,22 +244,18 @@
 
             appData.units.forEach(u => {
                 if (u.moving) {
-                    // Çapraz Hava Savunma Kontrolü (Dost ateşi yok: NERV AA sadece SEELE bomber'ı vurur, SEELE AA sadece NERV bomber'ı vurur)
                     if (u.isN2Mission && appData.defenses) {
                         for (let def of appData.defenses) {
-                            const isNervBomber = u.name.includes('NERV');
-                            const isSeeleBomber = u.name.includes('SEELE');
+                            const isNervBomber = u.faction === 'nerv';
+                            const isSeeleBomber = u.faction === 'seele';
 
-                            // Dost ateşi engeli: NERV AA sadece SEELE uçağını, SEELE AA sadece NERV uçağını vurur
                             if ((def.faction === 'nerv' && isNervBomber) || (def.faction === 'seele' && isSeeleBomber)) {
                                 continue; 
                             }
 
                             const pointLatLng = L.latLng(u.lat, u.lng);
                             const defLatLng = L.latLng(def.lat, def.lng);
-                            const distanceInMeters = pointLatLng.distanceTo(defLatLng);
-
-                            if (distanceInMeters <= def.radius) {
+                            if (pointLatLng.distanceTo(defLatLng) <= def.radius) {
                                 u.destroyed = true;
                                 u.moving = false;
                                 if (!appData.craters) appData.craters = [];
@@ -309,7 +307,6 @@
                 }
             });
 
-            // Üsse varan veya vurulan birimleri anında listeden düşür
             if (appData.units.some(u => u.arrivedHome || u.destroyed)) {
                 appData.units = appData.units.filter(u => !u.arrivedHome && !u.destroyed);
                 moved = true;
@@ -450,8 +447,9 @@
             if (appData.units && appData.units.length > 0) {
                 appData.units.forEach((u, index) => {
                     const isSelected = selectedUnitId === u.id;
+                    const factionTag = u.faction ? `[${u.faction.toUpperCase()}]` : '[NERV]';
                     html += `<div style="display:flex; justify-content:space-between; align-items:center; background:${isSelected?'rgba(0,255,102,0.3)':'rgba(138,43,226,0.15)'}; padding:5px 8px; margin-bottom:4px; font-size:12px; border:1px solid ${isSelected?'var(--accent)':'transparent'};">
-                        <span><b>${u.name}</b> (${u.moving ? 'Hareket Halinde 🚀' : 'Sabit 🟢'})</span>
+                        <span><b>${factionTag} ${u.name}</b> (${u.moving ? 'Hareket Halinde 🚀' : 'Sabit 🟢'})</span>
                         <div>
                             <button onclick="selectUnit('${u.id}')" style="background:${isSelected?'var(--accent)':'#8a2be2'}; color:${isSelected?'#000':'#fff'}; padding:2px 6px; font-size:10px; margin-right:4px;">${isSelected?'SEÇİLDİ':'SEÇ & SEVK'}</button>
                             <button onclick="deleteUnit(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0;">SİL</button>
@@ -476,6 +474,7 @@
             if (!appData.units) appData.units = [];
 
             const name = document.getElementById('unit-name').value.trim() || 'EVA Unit';
+            const faction = document.getElementById('unit-faction').value;
             const type = document.getElementById('unit-type').value;
             const iconUrl = document.getElementById('unit-icon-url').value.trim() || 'assets/eva.png';
             
@@ -485,6 +484,7 @@
             appData.units.push({
                 id: 'unit_' + Date.now(),
                 name: name,
+                faction: faction,
                 type: type,
                 iconUrl: iconUrl,
                 lat: center.lat,
@@ -556,7 +556,8 @@
 
                     appData.units.push({
                         id: 'n2_bomber_' + Date.now(),
-                        name: `✈️ N2 Bomber (${sender.toUpperCase()})`,
+                        name: `N2 Bomber`,
+                        faction: sender,
                         type: 'transport',
                         iconUrl: 'assets/bomber.png',
                         lat: startPos.lat,
@@ -587,10 +588,6 @@
                 renderDefensesList();
             });
 
-            markers.nerv.on('dragend', saveGeoAndSync);
-            markers.seele.on('dragend', saveGeoAndSync);
-            markers.angel.on('dragend', saveGeoAndSync);
-
             updateMapElements();
         }
 
@@ -615,7 +612,7 @@
             if (appData.craters) {
                 appData.craters.forEach(c => {
                     let color = c.isShotDown ? '#00aaff' : '#ff0055';
-                    let title = c.isShotDown ? '💥 BOMBER VURULDU (Enkaz)' : `☢️ N2 CRATER (${c.time})`;
+                    let title = c.isShotDown ? 'BOMBER VURULDU (Enkaz)' : `N2 KRATER (${c.time})`;
                     const circle = L.circle([c.lat, c.lng], { radius: c.radius, color: color, fillColor: color, fillOpacity: 0.4, weight: 2 }).addTo(map).bindPopup(title);
                     craterLayers.push(circle);
                 });
@@ -659,12 +656,13 @@
                         });
                     }
 
-                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>${u.name}</b><br>Status: ${u.moving ? 'In Flight / Mission 🚀' : 'Stationary 🟢'}`);
+                    const factionName = u.faction ? u.faction.toUpperCase() : 'NERV';
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[${factionName}] ${u.name}</b><br>Tür: ${u.type || 'Birim'}<br>Status: ${u.moving ? 'Hareket Halinde 🚀' : 'Sabit 🟢'}`);
                     unitMarkers[u.id] = marker;
 
                     if (u.moving && u.destLat && u.destLng) {
                         const line = L.polyline([[u.lat, u.lng], [u.destLat, u.destLng]], {
-                            color: u.isN2Mission ? '#ff0055' : '#00ff66',
+                            color: u.faction === 'seele' ? '#ffcc00' : '#00ff66',
                             weight: 2,
                             dashArray: '5, 10',
                             opacity: 0.7

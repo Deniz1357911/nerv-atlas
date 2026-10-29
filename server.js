@@ -2,7 +2,9 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const app = express();
-const PORT = 3000;
+
+// Render.com'un atadığı dinamik PORT'u alır, lokalde 3000 kullanır
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname)));
@@ -19,6 +21,7 @@ const defaultData = {
     nerv_items: [],
     seele_items: [],
     craters: [],
+    defenses: [],
     units: [],
     speedMultiplier: 1,
     geo: {
@@ -37,7 +40,8 @@ function readData() {
     try {
         const data = fs.readFileSync(DATA_FILE, 'utf8');
         let parsed = JSON.parse(data);
-        if(!parsed.speedMultiplier) parsed.speedMultiplier = 1;
+        if (!parsed.speedMultiplier) parsed.speedMultiplier = 1;
+        if (!parsed.defenses) parsed.defenses = [];
         return parsed;
     } catch (e) {
         return defaultData;
@@ -45,7 +49,11 @@ function readData() {
 }
 
 function writeData(data) {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+    try {
+        fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
+    } catch (e) {
+        console.error("Veri yazılamadı:", e);
+    }
 }
 
 let appData = readData();
@@ -61,6 +69,7 @@ app.post('/api/data', (req, res) => {
     res.json({ success: true });
 });
 
-app.listen(PORT, () => {
-    console.log(`EVA Tactical Server running on http://localhost:${PORT}`);
+// Render ve yerel ağ için '0.0.0.0' IP dinlemesi
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`EVA Tactical Server v1.1.0 running on port ${PORT}`);
 });
