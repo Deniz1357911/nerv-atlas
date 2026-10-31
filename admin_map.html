@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>Admin Control Center - Master</title>
+    <title>Admin Panel</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         :root { --primary: #080314; --accent: #00ff66; --seele: #ffcc00; --alert: #ff0055; --defense: #00aaff; }
@@ -19,51 +19,51 @@
         .login-screen { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; border: 10px solid var(--accent); }
         .login-box { background: #120a21; padding: 40px; border: 2px solid var(--accent); text-align: center; width: 350px; }
         .timer-badge { background: #000; border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px; color: var(--accent); font-size: 13px; }
+        .route-panel { background: rgba(0,255,102,0.1); border: 1px dashed var(--accent); padding: 8px 12px; border-radius: 4px; margin-bottom: 10px; font-size: 12px; }
     </style>
 </head>
 <body>
     <div class="login-screen" id="login-screen">
         <div class="login-box">
-            <h3 style="color:var(--accent);">ADMIN Giriş</h3>
+            <h3 style="color:var(--accent);">YETKİLİ GİRİŞİ</h3>
             <input type="password" id="admin-pass" placeholder="Admin Şifresi" style="text-align:center;">
-            <button onclick="checkLogin()">Giriş</button>
+            <button onclick="checkLogin()">GİRİŞ YAP</button>
         </div>
     </div>
 
     <div class="container" id="admin-app" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0; color:var(--accent);">🛠️</h2>
+            <h2 style="margin:0; color:var(--accent);">ADMIN PANELİ</h2>
             <div style="display:flex; gap:10px; align-items:center;">
-                <div class="timer-badge" id="live-timer">🕒 SYNC: 00:00:00</div>
-                <a href="index.html" style="color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--accent); border-radius:4px;">⬅️</a>
+                <div class="timer-badge" id="live-timer">00:00:00</div>
+                <a href="index.html" style="color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--accent); border-radius:4px;">Ana Menü</a>
             </div>
         </div>
 
         <div class="card">
-            <h3>🗺️</h3>
             <div class="toolbar">
-                <button onclick="setMode('nerv')">NERV HQ</button>
-                <button onclick="setMode('seele')" style="color:var(--seele);">SEELE Base</button>
+                <button onclick="setMode('nerv')">NERV Üssü</button>
+                <button onclick="setMode('seele')" style="color:var(--seele);">SEELE Üssü</button>
                 <button onclick="setMode('angel')" style="color:var(--alert);">Melek Sinyali</button>
-                <button onclick="setMode('defense')" style="background:var(--defense); color:#000;">AA kur</button>
-                <button onclick="setMode('n2')" style="background:var(--alert);">N2 bomber</button>
-                <button onclick="setMode('move_unit')" style="background:#00ffcc; color:#000;">🚀 Sevk Et</button>
-                <button onclick="clearAngel()" style="background:#555;">Meleği Sil</button>
+                <button onclick="setMode('defense')" style="background:var(--defense); color:#000;">Savunma Kur</button>
+                <button onclick="setMode('n2')" style="background:var(--alert);">Bomber Gönder</button>
+                <button onclick="setMode('move_unit')" style="background:#00ffcc; color:#000;">Sevk Et</button>
+                <button onclick="clearAngel()" style="background:#555;">Meleği Kaldır</button>
                 
                 <label style="color:var(--accent); font-size:12px; margin-left:5px;">Üs:</label>
-                <select id="n2-sender" style="width:100px; margin:0; background:#000; color:var(--accent);">
-                    <option value="nerv">NERV Üssü</option>
-                    <option value="seele">SEELE Üssü</option>
+                <select id="n2-sender" style="width:90px; margin:0; background:#000; color:var(--accent);">
+                    <option value="nerv">NERV</option>
+                    <option value="seele">SEELE</option>
                 </select>
 
-                <select id="defense-faction" style="width:95px; margin:0; background:#000; color:var(--defense);">
+                <select id="defense-faction" style="width:85px; margin:0; background:#000; color:var(--defense);">
                     <option value="nerv">NERV AA</option>
                     <option value="seele">SEELE AA</option>
                 </select>
-                <input type="number" id="defense-radius" value="250000" style="width:75px; margin:0;" title="AA Yarıçapı">
-                <input type="number" id="n2-radius" value="100000" style="width:75px; margin:0;" title="N2 Yarıçapı">
+                <input type="number" id="defense-radius" value="250000" style="width:70px; margin:0;">
+                <input type="number" id="n2-radius" value="100000" style="width:70px; margin:0;">
 
-                <select id="speed-selector" onchange="changeSpeed()" style="width:65px; margin:0; background:#000; color:var(--accent);">
+                <select id="speed-selector" onchange="changeSpeed()" style="width:60px; margin:0; background:#000; color:var(--accent);">
                     <option value="1">1x</option>
                     <option value="2">2x</option>
                     <option value="5">5x</option>
@@ -71,13 +71,27 @@
                 </select>
 
                 <input type="text" id="angel-name" value="4th ANGEL: SACHIEL" style="display:none;">
-                <span id="status-msg" style="margin-left:auto; color:var(--accent);">Haritaya tıklayarak işlem yapın.</span>
+                <span id="status-msg" style="margin-left:auto; color:var(--accent);">Haritaya tıklayın.</span>
             </div>
+
+            <div class="route-panel">
+                <div style="display:flex; align-items:center; gap:15px;">
+                    <span style="color:var(--accent);">Rota:</span>
+                    <label style="cursor:pointer;"><input type="radio" name="routeType" value="straight" checked onchange="toggleRouteMode()"> Düz Çizgi</label>
+                    <label style="cursor:pointer;"><input type="radio" name="routeType" value="custom" onchange="toggleRouteMode()"> Kendin Çiz</label>
+                    <div id="custom-route-controls" style="display:none; margin-left:auto; gap:5px;">
+                        <span id="waypoint-count" style="color:var(--seele);">Nokta: 0</span>
+                        <button onclick="finishCustomRoute()" style="background:var(--accent); color:#000; padding:2px 8px; font-size:11px;">Onayla</button>
+                        <button onclick="cancelCustomRoute()" style="background:var(--alert); padding:2px 8px; font-size:11px;">İptal</button>
+                    </div>
+                </div>
+            </div>
+
             <div id="map"></div>
             
             <div class="grid-2" style="margin-top:15px;">
                 <div style="background:#000; padding:12px; border-radius:6px; border:1px solid #8a2be2;">
-                    <h4 style="color:var(--accent); margin-top:0;">🛡️ Yeni Taraflı Birim Oluştur</h4>
+                    <h3 style="margin-top:0;">Birim Oluştur</h3>
                     <input type="text" id="unit-name" value="EVA Unit" placeholder="Birim Adı">
                     
                     <label style="font-size:12px; color:#aaa;">Taraf:</label>
@@ -86,13 +100,13 @@
                         <option value="seele">SEELE</option>
                     </select>
 
-                    <label style="font-size:12px; color:#aaa;">Birim Türü & Hızı:</label>
+                    <label style="font-size:12px; color:#aaa;">Birim Türü:</label>
                     <select id="unit-type" onchange="updateDefaultIcon()">
-                        <option value="eva">EVA Unit (Hız - 1.5)</option>
-                        <option value="navy">Donanma Filosu (Hız - 0.8)</option>
+                        <option value="eva">EVA Unit</option>
+                        <option value="navy">Donanma Filosu</option>
                     </select>
 
-                    <label style="font-size:12px; color:#aaa;">İkon Görseli / Yolu:</label>
+                    <label style="font-size:12px; color:#aaa;">İkon Yolu:</label>
                     <input type="text" id="unit-icon-url" value="assets/eva.png">
                     
                     <div style="display:flex; gap:5px; margin-bottom:10px;">
@@ -101,40 +115,40 @@
                         <button type="button" onclick="setPresetIcon('assets/bomber.png')" style="font-size:10px; padding:4px;">Bomber</button>
                     </div>
 
-                    <button onclick="spawnUnit()" style="background:var(--accent); color:#000; margin-top:5px;">HARİTAYA BİRİM EKLE</button>
+                    <button onclick="spawnUnit()" style="background:var(--accent); color:#000; margin-top:5px;">BİRİM EKLE</button>
                 </div>
 
                 <div style="background:#000; padding:12px; border-radius:6px; border:1px solid #8a2be2; max-height:220px; overflow-y:auto;">
-                    <h4 style="color:var(--accent); margin-top:0;">Sahadaki Aktif Birimler:</h4>
-                    <div id="admin-units-list"><span style="color:#777; font-size:12px;">Birim bulunmuyor.</span></div>
+                    <h3 style="margin-top:0;">Aktif Birimler</h3>
+                    <div id="admin-units-list"><span style="color:#777; font-size:12px;">Birim yok.</span></div>
                 </div>
             </div>
 
             <div style="background:#000; padding:12px; border-radius:6px; border:1px solid var(--defense); margin-top:15px; max-height:160px; overflow-y:auto;">
-                <h4 style="color:var(--defense); margin-top:0;">Kurulu Hava Savunma Sistemleri(AA Listesi):</h4>
-                <div id="admin-defenses-list"><span style="color:#777; font-size:12px;">Aktif hava savunma sistemi yok.</span></div>
+                <h3 style="color:var(--defense); margin-top:0;">Hava Savunma Sistemleri (AA)</h3>
+                <div id="admin-defenses-list"><span style="color:#777; font-size:12px;">Hava savunma yok.</span></div>
             </div>
         </div>
 
         <div class="grid-2">
             <div class="card">
-                <h3>NERV OPERASYON KONTROLÜ</h3>
+                <h3>NERV Kabine</h3>
                 <label>Ekonomi, Moral, Savunma (0-10):</label>
                 <div style="display:flex; gap:5px;"><input type="number" id="nerv-eko"><input type="number" id="nerv-mor"><input type="number" id="nerv-sav"></div>
-                <label>22 Katmanlı Zırh Aşımı (0-22):</label><input type="number" id="nerv-layers" min="0" max="22">
-                <label>MAGI Hack Oranları (%):</label>
+                <label>22 Katmanlı Zırh (0-22):</label><input type="number" id="nerv-layers" min="0" max="22">
+                <label>MAGI Hack (%):</label>
                 <div style="display:flex; gap:5px;"><input type="number" id="nerv-m1" placeholder="Melchior"><input type="number" id="nerv-m2" placeholder="Balthasar"><input type="number" id="nerv-m3" placeholder="Caspar"></div>
                 
-                <label>Yeni Update Yayınla:</label>
+                <label>Güncelleme Yayınla:</label>
                 <div style="display:flex; gap:5px; margin-bottom:5px;">
                     <input type="text" id="nerv-edit-time" placeholder="Zaman" style="width:130px; margin:0;">
                     <input type="text" id="nerv-edit-date" placeholder="Tarih" style="width:160px; margin:0;">
                 </div>
-                <textarea id="nerv-dir" rows="2" placeholder="NERV sistem update metni..."></textarea>
-                <button onclick="saveNervData()">NERV VERİLERİNİ GÜNCELLE</button>
+                <textarea id="nerv-dir" rows="2" placeholder="Güncelleme metni..."></textarea>
+                <button onclick="saveNervData()">NERV GÜNCELLE</button>
 
                 <div style="margin-top: 15px;">
-                    <h4 style="color:var(--accent); margin-bottom:5px;">Mevcut NERV Update'leri:</h4>
+                    <h4 style="color:var(--accent); margin-bottom:5px;">Mevcut Güncellemeler:</h4>
                     <div id="admin-nerv-updates" style="max-height: 120px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid #8a2be2;"></div>
                 </div>
 
@@ -144,31 +158,31 @@
                 </div>
                 
                 <hr style="border-color:#333; margin:20px 0;">
-                <label style="color:var(--accent);">NERV Şifre Değiştir:</label>
+                <label style="color:var(--accent);">NERV Şifresi:</label>
                 <input type="text" id="new-nerv-pass">
                 <button onclick="updatePassword('nerv')" style="background:#170d2c; border-color:var(--accent);">ŞİFREYİ GÜNCELLE</button>
             </div>
 
             <div class="card">
-                <h3>SEELE KONSEY KONTROLÜ</h3>
+                <h3>SEELE Kabine</h3>
                 <label>Finans, İstikrar, Güvenlik (0-10):</label>
                 <div style="display:flex; gap:5px;"><input type="number" id="seele-eko"><input type="number" id="seele-mor"><input type="number" id="seele-sav"></div>
                 
-                <label>Yeni Update Yayınla:</label>
+                <label>Güncelleme Yayınla:</label>
                 <div style="display:flex; gap:5px; margin-bottom:5px;">
                     <input type="text" id="seele-edit-time" placeholder="Zaman" style="width:130px; margin:0;">
                     <input type="text" id="seele-edit-date" placeholder="Tarih" style="width:160px; margin:0;">
                 </div>
-                <textarea id="seele-dir" rows="2" placeholder="SEELE sistem update metni..."></textarea>
-                <button onclick="saveSeeleData()" style="background:#33000a; border-color:var(--seele); color:var(--seele);">SEELE VERİLERİNİ GÜNCELLE</button>
+                <textarea id="seele-dir" rows="2" placeholder="Güncelleme metni..."></textarea>
+                <button onclick="saveSeeleData()" style="background:#33000a; border-color:var(--seele); color:var(--seele);">SEELE GÜNCELLE</button>
 
                 <div style="margin-top: 15px;">
-                    <h4 style="color:var(--seele); margin-bottom:5px;">Mevcut SEELE Update'leri:</h4>
+                    <h4 style="color:var(--seele); margin-bottom:5px;">Mevcut Güncellemeler:</h4>
                     <div id="admin-seele-updates" style="max-height: 120px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--seele);"></div>
                 </div>
 
                 <hr style="border-color:#333; margin:20px 0;">
-                <label style="color:var(--seele);">SEELE Şifre Değiştir:</label>
+                <label style="color:var(--seele);">SEELE Şifresi:</label>
                 <input type="text" id="new-seele-pass">
                 <button onclick="updatePassword('seele')" style="background:#33000a; border-color:var(--seele); color:var(--seele);">ŞİFREYİ GÜNCELLE</button>
             </div>
@@ -186,6 +200,96 @@
         let routeLines = {};
         let activeMode = 'none';
         let selectedUnitId = null;
+
+        let customWaypoints = [];
+        let tempRoutePolyline = null;
+        let waypointMarkers = [];
+        let pendingN2Sender = null;
+        let pendingN2Radius = 100000;
+
+        function toggleRouteMode() {
+            const mode = document.querySelector('input[name="routeType"]:checked').value;
+            const controls = document.getElementById('custom-route-controls');
+            if (mode === 'custom') {
+                controls.style.display = 'flex';
+                document.getElementById('status-msg').innerText = "Özel Rota: Haritada noktalara tıklayın.";
+            } else {
+                controls.style.display = 'none';
+                clearCustomRouteDrawing();
+                document.getElementById('status-msg').innerText = "Düz Çizgi aktif.";
+            }
+        }
+
+        function clearCustomRouteDrawing() {
+            customWaypoints = [];
+            if (tempRoutePolyline) {
+                map.removeLayer(tempRoutePolyline);
+                tempRoutePolyline = null;
+            }
+            waypointMarkers.forEach(m => map.removeLayer(m));
+            waypointMarkers = [];
+            document.getElementById('waypoint-count').innerText = "Nokta: 0";
+        }
+
+        function cancelCustomRoute() {
+            clearCustomRouteDrawing();
+            document.getElementById('status-msg').innerText = "Çizim iptal edildi.";
+        }
+
+        function finishCustomRoute() {
+            if (customWaypoints.length < 2) {
+                alert("En az 2 nokta seçmelisiniz!");
+                return;
+            }
+
+            // Eğer N2 Bomber için özel rota çizdiysek
+            if (activeMode === 'n2') {
+                const startPos = pendingN2Sender === 'nerv' ? appData.geo.nerv : appData.geo.seele;
+                
+                appData.units.push({
+                    id: 'n2_bomber_' + Date.now(),
+                    name: `N2 Bomber`,
+                    faction: pendingN2Sender,
+                    type: 'transport',
+                    iconUrl: 'assets/bomber.png',
+                    lat: startPos.lat,
+                    lng: startPos.lng,
+                    waypoints: [...customWaypoints],
+                    currentWaypointIndex: 0,
+                    destLat: customWaypoints[0].lat,
+                    destLng: customWaypoints[0].lng,
+                    speed: 2.0,
+                    moving: true,
+                    isN2Mission: true,
+                    isCustomRoute: true,
+                    homeLat: startPos.lat,
+                    homeLng: startPos.lng,
+                    blastRadius: pendingN2Radius
+                });
+                document.getElementById('status-msg').innerText = `N2 Bomber özel rota ile havalandı!`;
+            } 
+            // Eğer normal birim (EVA/Donanma) için özel rota çizdiysek
+            else if (activeMode === 'move_unit' && selectedUnitId) {
+                const u = appData.units.find(item => item.id === selectedUnitId);
+                if (u) {
+                    u.waypoints = [...customWaypoints];
+                    u.currentWaypointIndex = 0;
+                    u.destLat = u.waypoints[0].lat;
+                    u.destLng = u.waypoints[0].lng;
+                    u.moving = true;
+                    u.isCustomRoute = true;
+                    document.getElementById('status-msg').innerText = `${u.name} özel rotada hareket ediyor.`;
+                }
+            }
+
+            clearCustomRouteDrawing();
+            activeMode = 'none';
+            document.querySelector('input[name="routeType"][value="straight"]').checked = true;
+            toggleRouteMode();
+            sendData();
+            updateMapElements();
+            renderUnitsList();
+        }
 
         function setPresetIcon(url) {
             document.getElementById('unit-icon-url').value = url;
@@ -212,7 +316,7 @@
 
         function updateTimer() {
             const now = new Date();
-            document.getElementById('live-timer').innerText = `🕒: ${now.toLocaleTimeString()}`;
+            document.getElementById('live-timer').innerText = now.toLocaleTimeString();
         }
 
         async function loadData() {
@@ -232,9 +336,7 @@
 
                 initMap();
                 fillForm();
-            } catch (e) {
-                console.error("Veri yüklenemedi:", e);
-            }
+            } catch (e) {}
         }
 
         function clientSideTick() {
@@ -279,23 +381,31 @@
                     if (dist < step) {
                         u.lat = u.destLat;
                         u.lng = u.destLng;
-                        u.moving = false;
 
-                        if (u.isN2Mission && !u.destroyed) {
-                            if (!u.hasDropped) {
-                                if (!appData.craters) appData.craters = [];
-                                appData.craters.push({
-                                    lat: u.lat,
-                                    lng: u.lng,
-                                    radius: u.blastRadius || 100000,
-                                    time: new Date().toLocaleTimeString()
-                                });
-                                u.hasDropped = true;
-                                u.destLat = u.homeLat;
-                                u.destLng = u.homeLng;
-                                u.moving = true;
-                            } else {
-                                u.arrivedHome = true;
+                        if (u.isCustomRoute && u.waypoints && u.currentWaypointIndex < u.waypoints.length - 1) {
+                            u.currentWaypointIndex++;
+                            u.destLat = u.waypoints[u.currentWaypointIndex].lat;
+                            u.destLng = u.waypoints[u.currentWaypointIndex].lng;
+                        } else {
+                            u.moving = false;
+                            if (u.isCustomRoute) u.isCustomRoute = false;
+
+                            if (u.isN2Mission && !u.destroyed) {
+                                if (!u.hasDropped) {
+                                    if (!appData.craters) appData.craters = [];
+                                    appData.craters.push({
+                                        lat: u.lat,
+                                        lng: u.lng,
+                                        radius: u.blastRadius || 100000,
+                                        time: new Date().toLocaleTimeString()
+                                    });
+                                    u.hasDropped = true;
+                                    u.destLat = u.homeLat;
+                                    u.destLng = u.homeLng;
+                                    u.moving = true;
+                                } else {
+                                    u.arrivedHome = true;
+                                }
                             }
                         }
                         moved = true;
@@ -396,12 +506,12 @@
             if (appData.craters && appData.craters.length > 0) {
                 appData.craters.forEach((c, index) => {
                     html += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,0,85,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
-                        <span><b>[${c.time}]</b> ${c.isShotDown ? '💥 Bomber Vuruldu (Enkaz)' : '☢️ N2 Krater'}</span>
+                        <span><b>[${c.time}]</b> ${c.isShotDown ? 'Bomber Vuruldu' : 'N2 Krater'}</span>
                         <button onclick="deleteCrater(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0; border:none;">SİL</button>
                     </div>`;
                 });
             } else {
-                html = '<span style="color:#777; font-size:12px;">Krater veya enkaz yok.</span>';
+                html = '<span style="color:#777; font-size:12px;">Krater yok.</span>';
             }
             document.getElementById('admin-craters-list').innerHTML = html;
         }
@@ -411,12 +521,12 @@
             if (appData.defenses && appData.defenses.length > 0) {
                 appData.defenses.forEach((d, index) => {
                     html += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,170,255,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
-                        <span><b>🛡️ ${d.faction.toUpperCase()} AA</b> (${Math.round(d.radius/1000)} km)</span>
+                        <span><b>${d.faction.toUpperCase()} AA</b> (${Math.round(d.radius/1000)} km)</span>
                         <button onclick="deleteDefense(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0; border:none;">SİL</button>
                     </div>`;
                 });
             } else {
-                html = '<span style="color:#777; font-size:12px;">Aktif hava savunma sistemi yok.</span>';
+                html = '<span style="color:#777; font-size:12px;">Hava savunma yok.</span>';
             }
             document.getElementById('admin-defenses-list').innerHTML = html;
         }
@@ -449,15 +559,15 @@
                     const isSelected = selectedUnitId === u.id;
                     const factionTag = u.faction ? `[${u.faction.toUpperCase()}]` : '[NERV]';
                     html += `<div style="display:flex; justify-content:space-between; align-items:center; background:${isSelected?'rgba(0,255,102,0.3)':'rgba(138,43,226,0.15)'}; padding:5px 8px; margin-bottom:4px; font-size:12px; border:1px solid ${isSelected?'var(--accent)':'transparent'};">
-                        <span><b>${factionTag} ${u.name}</b> (${u.moving ? 'Hareket Halinde 🚀' : 'Sabit 🟢'})</span>
+                        <span><b>${factionTag} ${u.name}</b> (${u.moving ? 'Hareket Halinde' : 'Sabit'})</span>
                         <div>
-                            <button onclick="selectUnit('${u.id}')" style="background:${isSelected?'var(--accent)':'#8a2be2'}; color:${isSelected?'#000':'#fff'}; padding:2px 6px; font-size:10px; margin-right:4px;">${isSelected?'SEÇİLDİ':'SEÇ & SEVK'}</button>
+                            <button onclick="selectUnit('${u.id}')" style="background:${isSelected?'var(--accent)':'#8a2be2'}; color:${isSelected?'#000':'#fff'}; padding:2px 6px; font-size:10px; margin-right:4px;">${isSelected?'SEÇİLDİ':'SEÇ'}</button>
                             <button onclick="deleteUnit(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0;">SİL</button>
                         </div>
                     </div>`;
                 });
             } else {
-                html = '<span style="color:#777; font-size:12px;">Sahada aktif birim yok.</span>';
+                html = '<span style="color:#777; font-size:12px;">Birim yok.</span>';
             }
             document.getElementById('admin-units-list').innerHTML = html;
         }
@@ -465,7 +575,7 @@
         function selectUnit(id) {
             selectedUnitId = id;
             renderUnitsList();
-            document.getElementById('status-msg').innerText = `Birim seçildi! Haritada gitmesini istediğiniz yere tıklayın.`;
+            document.getElementById('status-msg').innerText = `Birim seçildi! "Kendin Çiz" seçip haritaya tıklayın.`;
             activeMode = 'move_unit';
         }
 
@@ -527,10 +637,12 @@
 
             map.on('click', async function(e) {
                 if (!appData) return;
-                if (!appData.units) appData.units = [];
                 if (!appData.craters) appData.craters = [];
+                if (!appData.units) appData.units = [];
                 if (!appData.defenses) appData.defenses = [];
                 if (!appData.geo) appData.geo = { nerv: e.latlng, seele: e.latlng, angel: e.latlng };
+
+                const routeMode = document.querySelector('input[name="routeType"]:checked').value;
 
                 if (activeMode === 'nerv') {
                     markers.nerv.setLatLng(e.latlng);
@@ -548,37 +660,73 @@
                         radius: radius,
                         faction: faction
                     });
-                    document.getElementById('status-msg').innerText = `${faction.toUpperCase()} Hava Savunma Sistemi kuruldu!`;
+                    document.getElementById('status-msg').innerText = `${faction.toUpperCase()} Hava Savunma kuruldu!`;
                 } else if (activeMode === 'n2') {
-                    const sender = document.getElementById('n2-sender').value;
-                    const startPos = sender === 'nerv' ? appData.geo.nerv : appData.geo.seele;
-                    const radius = parseInt(document.getElementById('n2-radius').value) || 100000;
+                    pendingN2Sender = document.getElementById('n2-sender').value;
+                    pendingN2Radius = parseInt(document.getElementById('n2-radius').value) || 100000;
+                    const startPos = pendingN2Sender === 'nerv' ? appData.geo.nerv : appData.geo.seele;
 
-                    appData.units.push({
-                        id: 'n2_bomber_' + Date.now(),
-                        name: `N2 Bomber`,
-                        faction: sender,
-                        type: 'transport',
-                        iconUrl: 'assets/bomber.png',
-                        lat: startPos.lat,
-                        lng: startPos.lng,
-                        destLat: e.latlng.lat,
-                        destLng: e.latlng.lng,
-                        speed: 2.0,
-                        moving: true,
-                        isN2Mission: true,
-                        homeLat: startPos.lat,
-                        homeLng: startPos.lng,
-                        blastRadius: radius
-                    });
-                    document.getElementById('status-msg').innerText = `N2 Bomber ${sender.toUpperCase()} üssünden hedefe doğru havalandı!`;
+                    if (routeMode === 'custom') {
+                        if (customWaypoints.length === 0) {
+                            customWaypoints.push({ lat: startPos.lat, lng: startPos.lng });
+                        }
+                        customWaypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng });
+                        document.getElementById('waypoint-count').innerText = `Nokta: ${customWaypoints.length}`;
+
+                        const dot = L.circleMarker([e.latlng.lat, e.latlng.lng], { radius: 5, color: '#ffcc00', fillColor: '#ffcc00', fillOpacity: 1 }).addTo(map);
+                        waypointMarkers.push(dot);
+
+                        if (tempRoutePolyline) map.removeLayer(tempRoutePolyline);
+                        tempRoutePolyline = L.polyline(customWaypoints, { color: '#ffcc00', weight: 3, dashArray: '5,5' }).addTo(map);
+
+                        document.getElementById('status-msg').innerText = `Bomber rotası için nokta eklendi (${customWaypoints.length}). Onaylayın.`;
+                        return;
+                    } else {
+                        // Düz Çizgi Modu (Klasik N2 Bomber)
+                        appData.units.push({
+                            id: 'n2_bomber_' + Date.now(),
+                            name: `N2 Bomber`,
+                            faction: pendingN2Sender,
+                            type: 'transport',
+                            iconUrl: 'assets/bomber.png',
+                            lat: startPos.lat,
+                            lng: startPos.lng,
+                            destLat: e.latlng.lat,
+                            destLng: e.latlng.lng,
+                            speed: 2.0,
+                            moving: true,
+                            isN2Mission: true,
+                            homeLat: startPos.lat,
+                            homeLng: startPos.lng,
+                            blastRadius: pendingN2Radius
+                        });
+                        document.getElementById('status-msg').innerText = `N2 Bomber en kısa yoldan havalandı!`;
+                    }
                 } else if (activeMode === 'move_unit' && selectedUnitId) {
                     const u = appData.units.find(item => item.id === selectedUnitId);
                     if (u) {
-                        u.destLat = e.latlng.lat;
-                        u.destLng = e.latlng.lng;
-                        u.moving = true;
-                        document.getElementById('status-msg').innerText = `${u.name} hedefe doğru yola çıktı!`;
+                        if (routeMode === 'custom') {
+                            if (customWaypoints.length === 0) {
+                                customWaypoints.push({ lat: u.lat, lng: u.lng });
+                            }
+                            customWaypoints.push({ lat: e.latlng.lat, lng: e.latlng.lng });
+                            document.getElementById('waypoint-count').innerText = `Nokta: ${customWaypoints.length}`;
+
+                            const dot = L.circleMarker([e.latlng.lat, e.latlng.lng], { radius: 5, color: '#ffcc00', fillColor: '#ffcc00', fillOpacity: 1 }).addTo(map);
+                            waypointMarkers.push(dot);
+
+                            if (tempRoutePolyline) map.removeLayer(tempRoutePolyline);
+                            tempRoutePolyline = L.polyline(customWaypoints, { color: '#ffcc00', weight: 3, dashArray: '5,5' }).addTo(map);
+                            
+                            document.getElementById('status-msg').innerText = `Nokta eklendi (${customWaypoints.length}). Onaylayın.`;
+                            return;
+                        } else {
+                            u.isCustomRoute = false;
+                            u.destLat = e.latlng.lat;
+                            u.destLng = e.latlng.lng;
+                            u.moving = true;
+                            document.getElementById('status-msg').innerText = `${u.name} yola çıktı.`;
+                        }
                     }
                 }
                 activeMode = 'none';
@@ -612,7 +760,7 @@
             if (appData.craters) {
                 appData.craters.forEach(c => {
                     let color = c.isShotDown ? '#00aaff' : '#ff0055';
-                    let title = c.isShotDown ? 'BOMBER VURULDU (Enkaz)' : `N2 KRATER (${c.time})`;
+                    let title = c.isShotDown ? 'Bomber Vuruldu' : `N2 Krater (${c.time})`;
                     const circle = L.circle([c.lat, c.lng], { radius: c.radius, color: color, fillColor: color, fillOpacity: 0.4, weight: 2 }).addTo(map).bindPopup(title);
                     craterLayers.push(circle);
                 });
@@ -657,7 +805,7 @@
                     }
 
                     const factionName = u.faction ? u.faction.toUpperCase() : 'NERV';
-                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[${factionName}] ${u.name}</b><br>Tür: ${u.type || 'Birim'}<br>Status: ${u.moving ? 'Hareket Halinde 🚀' : 'Sabit 🟢'}`);
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[${factionName}] ${u.name}</b><br>Tür: ${u.type || 'Birim'}<br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
                     unitMarkers[u.id] = marker;
 
                     if (u.moving && u.destLat && u.destLng) {

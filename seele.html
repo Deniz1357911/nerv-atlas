@@ -2,27 +2,28 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <title>SEELE Council Portal</title>
+    <title>SEELE Konsey Portalı</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
-        :root { --primary: #000000; --accent: #7e0202; --nerv: #00ff66; --alert: #1d050d; }
+        :root { --primary: #080314; --accent: #ffcc00; --nerv: #00ff66; --alert: #ff0055; --defense: #00aaff; }
         body { font-family: 'Courier New', monospace; background: var(--primary); color: #fff; margin: 0; padding: 20px; font-weight: bold; }
-        .container { max-width: 1400px; margin: 0 auto; background: #000000; padding: 25px; border-radius: 8px; border: 2px solid var(--accent); }
+        .container { max-width: 1400px; margin: 0 auto; background: #120a21; padding: 25px; border-radius: 8px; border: 2px solid var(--accent); }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-        .card { background: #040307; border: 2px solid #000000; padding: 20px; border-radius: 6px; }
-        #map { width: 100%; height: 450px; border: 2px solid #000000; border-radius: 6px; background: #000; margin-bottom: 15px; }
-        .stat-box { display: flex; justify-content: space-between; background: #440e0e; padding: 10px; margin-bottom: 8px; border-radius: 4px; border: 1px solid rgba(255,204,0,0.3); }
-        .login-screen { position: fixed; inset: 0; background: #310707; display: flex; justify-content: center; align-items: center; z-index: 9999; border: 10px solid var(--accent); }
-        .login-box { background: #000000; padding: 40px; border: 2px solid var(--accent); text-align: center; width: 350px; }
-        input { padding: 8px; background: #641212; border: 1px solid #350808; color: #fff; border-radius: 4px; font-family: inherit; width: 100%; box-sizing: border-box; margin-bottom: 10px; text-align: center; }
+        .card { background: #05020c; border: 2px solid #8a2be2; padding: 20px; border-radius: 6px; }
+        #map { width: 100%; height: 450px; border: 2px solid #8a2be2; border-radius: 6px; background: #000; margin-bottom: 15px; }
+        .stat-box { display: flex; justify-content: space-between; background: #000; padding: 10px; margin-bottom: 8px; border-radius: 4px; border: 1px solid rgba(255,204,0,0.3); }
+        .login-screen { position: fixed; inset: 0; background: #000; display: flex; justify-content: center; align-items: center; z-index: 9999; border: 10px solid var(--accent); }
+        .login-box { background: #120a21; padding: 40px; border: 2px solid var(--accent); text-align: center; width: 350px; }
+        input { padding: 8px; background: #170d2c; border: 1px solid #8a2be2; color: #fff; border-radius: 4px; font-family: inherit; width: 100%; box-sizing: border-box; margin-bottom: 10px; text-align: center; }
         button { background: #33000a; color: var(--accent); border: 1px solid var(--accent); padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit; width: 100%; }
-        button:hover { background: var(--accent); color: #330e0e; }
+        button:hover { background: var(--accent); color: #000; }
+        .timer-badge { background: #000; border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px; color: var(--accent); font-size: 13px; }
     </style>
 </head>
 <body>
     <div class="login-screen" id="login-screen">
         <div class="login-box">
-            <h3 style="color:var(--accent);">SEELE Giriş</h3>
+            <h3 style="color:var(--accent);">SEELE YETKİLENDİRME</h3>
             <input type="password" id="seele-pass" placeholder="SEELE Şifresi">
             <button onclick="checkLogin()">GİRİŞ YAP</button>
         </div>
@@ -30,25 +31,28 @@
 
     <div class="container" id="seele-app" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-            <h2 style="margin:0; color:var(--accent);">Seele Kabine Paneli</h2>
-            <a href="index.html" style="color:var(--accent); text-decoration:none;">⬅️</a>
+            <h2 style="margin:0; color:var(--accent);">SEELE KABİNESİ</h2>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <div class="timer-badge" id="live-timer">00:00:00</div>
+                <a href="index.html" style="color:var(--accent); text-decoration:none; padding:6px 12px; border:1px solid var(--accent); border-radius:4px;">Ana Menü</a>
+            </div>
         </div>
 
         <div class="card">
-            <h3>🗺️</h3>
+            <h3>Atlas</h3>
             <div id="map"></div>
         </div>
 
         <div class="grid-2">
             <div class="card">
-                <h3>Seele İstatistikleri</h3>
+                <h3>İstatistikler</h3>
                 <div class="stat-box"><span>Finans:</span> <span id="s-eko">-</span></div>
                 <div class="stat-box"><span>İstikrar:</span> <span id="s-mor">-</span></div>
                 <div class="stat-box"><span>Güvenlik:</span> <span id="s-sav">-</span></div>
             </div>
 
             <div class="card">
-                <h3>Seele Updateleri</h3>
+                <h3>Updateler</h3>
                 <div id="seele-updates-container" style="max-height: 250px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--seele);">
                     <span style="color:#555;">Yükleniyor...</span>
                 </div>
@@ -62,6 +66,7 @@
         let map = null;
         let markers = {};
         let craterLayers = [];
+        let defenseLayers = [];
         let unitMarkers = {};
 
         async function checkLogin() {
@@ -75,9 +80,15 @@
                 initMap();
                 updateUI();
                 setInterval(pollData, 1000);
+                setInterval(updateTimer, 1000);
             } else {
                 alert('Geçersiz SEELE Şifresi!');
             }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            document.getElementById('live-timer').innerText = now.toLocaleTimeString();
         }
 
         async function pollData() {
@@ -125,6 +136,7 @@
                 markers.angel.bindPopup(g.angelName);
             }
             renderCraters();
+            renderDefenses();
             renderUnitsOnMap();
 
             let html = '';
@@ -153,8 +165,30 @@
                         fillColor: '#ff0055',
                         fillOpacity: 0.4,
                         weight: 2
-                    }).addTo(map).bindPopup(`☢️ N2 BOMB CRATER<br>Impact Time: ${c.time}`);
+                    }).addTo(map).bindPopup(`N2 Krater<br>Zaman: ${c.time}`);
                     craterLayers.push(circle);
+                });
+            }
+        }
+
+        function renderDefenses() {
+            if (!map) return;
+            defenseLayers.forEach(l => map.removeLayer(l));
+            defenseLayers = [];
+
+            if (appData && appData.defenses) {
+                appData.defenses.forEach(d => {
+                    let color = d.faction === 'nerv' ? '#00ff66' : '#ffcc00';
+                    const circle = L.circle([d.lat, d.lng], {
+                        radius: d.radius,
+                        color: color,
+                        fillColor: '#00aaff',
+                        fillOpacity: 0.1,
+                        weight: 2,
+                        dashArray: '4, 8',
+                        interactive: false
+                    }).addTo(map);
+                    defenseLayers.push(circle);
                 });
             }
         }
@@ -165,7 +199,6 @@
             unitMarkers = {};
 
             if (appData.units) {
-                // SEELE Yalnızca kendi birimlerini (faction === 'seele') görür
                 const visibleUnits = appData.units.filter(u => u.faction === 'seele');
 
                 visibleUnits.forEach(u => {
@@ -184,7 +217,7 @@
                         });
                     }
 
-                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[SEELE] ${u.name}</b><br>Status: ${u.moving ? 'In Flight / Mission 🚀' : 'Stationary 🟢'}`);
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[SEELE] ${u.name}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
                     unitMarkers[u.id] = marker;
                 });
             }
