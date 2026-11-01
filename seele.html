@@ -18,6 +18,8 @@
         button { background: #33000a; color: var(--accent); border: 1px solid var(--accent); padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit; width: 100%; }
         button:hover { background: var(--accent); color: #000; }
         .timer-badge { background: #000; border: 1px solid var(--accent); padding: 6px 12px; border-radius: 4px; color: var(--accent); font-size: 13px; }
+        .alert-banner { background: var(--alert); color: #fff; padding: 10px; text-align: center; font-size: 14px; border-radius: 4px; margin-bottom: 15px; display: none; animation: blink 1s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
     </style>
 </head>
 <body>
@@ -30,6 +32,8 @@
     </div>
 
     <div class="container" id="seele-app" style="display:none;">
+        <div id="proximity-alert" class="alert-banner">🚨 UYARI: HAVARİ ÜSSÜNÜZE ÇOK YAKLAŞTI! 🚨</div>
+
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
             <h2 style="margin:0; color:var(--accent);">SEELE KABİNESİ</h2>
             <div style="display:flex; gap:10px; align-items:center;">
@@ -64,7 +68,7 @@
     <script>
         let appData = null;
         let map = null;
-        let markers = {};
+        let markers = { nerv: null, seele: null, angels: {} };
         let craterLayers = [];
         let defenseLayers = [];
         let unitMarkers = {};
@@ -109,14 +113,11 @@
 
             const nervIcon = L.icon({ iconUrl: 'assets/nerv_logo.png', iconSize: [50, 50], iconAnchor: [25, 25] });
             const seeleIcon = L.icon({ iconUrl: 'assets/seele_logo.png', iconSize: [50, 50], iconAnchor: [25, 25] });
-            const angelIcon = L.icon({ iconUrl: 'assets/angel_icon.png', iconSize: [54, 54], iconAnchor: [27, 27], popupAnchor: [0, -27] });
 
             const g = appData.geo;
             markers.nerv = L.marker([g.nerv.lat, g.nerv.lng], { icon: nervIcon }).addTo(map).bindPopup('NERV HQ');
             markers.seele = L.marker([g.seele.lat, g.seele.lng], { icon: seeleIcon }).addTo(map).bindPopup('SEELE Base');
-            markers.angel = L.marker([g.angel.lat, g.angel.lng], { icon: angelIcon }).addTo(map).bindPopup(g.angelName);
 
-            if (!g.angelActive) markers.angel.setOpacity(0);
             updateUI();
         }
 
@@ -130,11 +131,29 @@
             const g = appData.geo;
             if(markers.nerv) markers.nerv.setLatLng([g.nerv.lat, g.nerv.lng]);
             if(markers.seele) markers.seele.setLatLng([g.seele.lat, g.seele.lng]);
-            if(markers.angel) {
-                markers.angel.setLatLng([g.angel.lat, g.angel.lng]);
-                markers.angel.setOpacity(g.angelActive ? 1 : 0);
-                markers.angel.bindPopup(g.angelName);
+
+            Object.values(markers.angels).forEach(m => map.removeLayer(m));
+            markers.angels = {};
+
+            let seeleCloseWarning = false;
+            const seeleLatLng = L.latLng(g.seele.lat, g.seele.lng);
+
+            if (g.angels && Array.isArray(g.angels)) {
+                g.angels.forEach(angel => {
+                    const angelIcon = L.icon({ iconUrl: 'assets/angel_icon.png', iconSize: [54, 54], iconAnchor: [27, 27], popupAnchor: [0, -27] });
+                    const m = L.marker([angel.lat, angel.lng], { icon: angelIcon }).addTo(map).bindPopup(`<b>${angel.name}</b>`);
+                    markers.angels[angel.id] = m;
+
+                    const angelLatLng = L.latLng(angel.lat, angel.lng);
+                    if (seeleLatLng.distanceTo(angelLatLng) <= 1500000) { 
+                        seeleCloseWarning = true;
+                    }
+                });
             }
+
+            const alertBanner = document.getElementById('proximity-alert');
+            alertBanner.style.display = seeleCloseWarning ? 'block' : 'none';
+
             renderCraters();
             renderDefenses();
             renderUnitsOnMap();
@@ -142,8 +161,10 @@
             let html = '';
             if (appData.seele_items && appData.seele_items.length > 0) {
                 appData.seele_items.forEach(item => {
-                    html += `<div style="background:rgba(255,204,0,0.15); padding:8px; margin-bottom:6px; border-radius:4px; font-size:13px;">
-                        <b style="color:var(--accent);">[${item.time}]</b> ${item.text}
+                    let imgHtml = item.img ? `<div style="margin-top:8px;"><img src="${item.img}" style="max-width:100%; max-height:250px; border-radius:4px; border:1px solid var(--accent); display:block;"></div>` : '';
+                    html += `<div style="background:rgba(255,204,0,0.15); padding:10px; margin-bottom:8px; border-radius:4px; font-size:13px;">
+                        <b style="color:var(--accent);">[${item.date || ''} ${item.time}]</b> ${item.text || ''}
+                        ${imgHtml}
                     </div>`;
                 });
             } else {
@@ -160,12 +181,12 @@
             if (appData && appData.craters) {
                 appData.craters.forEach(c => {
                     const circle = L.circle([c.lat, c.lng], {
-                        radius: c.radius,
+                        radius: 25000,
                         color: '#ff0055',
-                        fillColor: '#ff0055',
-                        fillOpacity: 0.4,
+                        fillColor: '#330000',
+                        fillOpacity: 0.6,
                         weight: 2
-                    }).addTo(map).bindPopup(`N2 Krater<br>Zaman: ${c.time}`);
+                    }).addTo(map).bindPopup(c.text || 'Enkaz Alanı');
                     craterLayers.push(circle);
                 });
             }
@@ -202,20 +223,11 @@
                 const visibleUnits = appData.units.filter(u => u.faction === 'seele');
 
                 visibleUnits.forEach(u => {
-                    let uIcon;
-                    if (u.iconUrl && u.iconUrl.trim() !== '') {
-                        uIcon = L.icon({
-                            iconUrl: u.iconUrl,
-                            iconSize: [42, 42],
-                            iconAnchor: [21, 21]
-                        });
-                    } else {
-                        uIcon = L.divIcon({
-                            html: `<div style="background:#ffcc00; color:#000; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; border:2px solid #fff;">✈️</div>`,
-                            iconSize: [30, 30],
-                            iconAnchor: [15, 15]
-                        });
-                    }
+                    let uIcon = L.icon({
+                        iconUrl: u.iconUrl || 'assets/eva.png',
+                        iconSize: [42, 42],
+                        iconAnchor: [21, 21]
+                    });
 
                     const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[SEELE] ${u.name}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
                     unitMarkers[u.id] = marker;

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Breakout</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            background: #121212; 
+            color: #e0e0e0; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            overflow: hidden;
+            gap: 20px;
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stats { 
+            display: flex; 
+            gap: 30px; 
+            font-size: 15px; 
+            margin-bottom: 12px; 
+            font-weight: 600; 
+            background: #1e1e1e;
+            padding: 8px 20px;
+            border-radius: 6px;
+            border: 1px solid #2d2d2d;
+        }
+
+        canvas { 
+            background: #181818; 
+            border: 1px solid #2d2d2d; 
+            border-radius: 6px; 
+        }
+
+        .scoreboard {
+            width: 240px;
+            height: 500px;
+            background: #1e1e1e;
+            border: 1px solid #2d2d2d;
+            border-radius: 6px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .scoreboard h3 {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            color: #888;
+            letter-spacing: 0.5px;
+            text-align: center;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 8px;
+        }
+
+        .score-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid #252525;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .score-item .player-name {
+            max-width: 110px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .score-item:nth-child(1) { color: #e5c07b; font-weight: 600; }
+        .score-item:nth-child(2) { color: #abb2bf; }
+        .score-item:nth-child(3) { color: #d19a66; }
+
+        .name-btn {
+            background: #252525;
+            border: 1px solid #333;
+            color: #ddd;
+            padding: 7px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.15s;
+            margin-top: 10px;
+        }
+
+        .name-btn:hover {
+            background: #333;
+            color: #fff;
+        }
+
+        .hint {
+            margin-top: 10px;
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="stats">
+        <div>LVL <span id="levelVal" style="color: #61afef;">1</span></div>
+        <div>SKOR <span id="scoreVal" style="color: #98c379;">0</span></div>
+        <div>TOP <span id="ballsVal" style="color: #e5c07b;">1</span></div>
+    </div>
+    <canvas id="gameCanvas"></canvas>
+    <div class="hint">Fırlatmak için SPACE veya YUKARI OK</div>
+</div>
+
+<div class="scoreboard">
+    <div>
+        <h3>EN YÜKSEK SKORLAR</h3>
+        <ol class="score-list" id="highScoresList"></ol>
+    </div>
+    <button class="name-btn" onclick="askPlayerName()">İsim: <span id="currentPlayer">...</span></button>
+</div>
+
+<script>
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = Math.min(window.innerWidth * 0.65, 800);
+canvas.height = 500;
+
+let score = 0;
+let currentLevel = 0;
+let ballLaunched = false;
+let playerName = localStorage.getItem("breakout_player") || "";
+
+function askPlayerName() {
+    let input = prompt("Lütfen isminizi girin:", playerName || "Oyuncu");
+    if (input !== null && input.trim() !== "") {
+        playerName = input.trim().substring(0, 12);
+        localStorage.setItem("breakout_player", playerName);
+        document.getElementById("currentPlayer").textContent = playerName;
+    } else if (!playerName) {
+        playerName = "Oyuncu";
+        localStorage.setItem("breakout_player", playerName);
+        document.getElementById("currentPlayer").textContent = playerName;
+    }
+}
+
+if (!playerName) {
+    askPlayerName();
+} else {
+    document.getElementById("currentPlayer").textContent = playerName;
+}
+
+let highScores = JSON.parse(localStorage.getItem("breakout_highscores_clean")) || [
+    { name: "Pro", score: 500 },
+    { name: "User", score: 350 },
+    { name: "Player", score: 200 }
+];
+
+const paddle = { 
+    height: 12, 
+    width: Math.max(canvas.width * 0.16, 100), 
+    x: 0, 
+    speed: 5.5
+};
+paddle.x = (canvas.width - paddle.width) / 2;
+
+const keys = { left: false, right: false };
+let balls = [];
+let powerups = [];
+
+const brickPadding = 6;
+const brickOffsetTop = 40;
+const brickOffsetLeft = 30;
+let brickWidth = 0;
+let brickHeight = 20;
+let bricks = [];
+
+const LEVELS = [
+    {
+        cols: 7, rows: 4,
+        map: [
+            [1, 1, 1, 1, 1, 1, 1],
+            [1, 2, 2, 2, 2, 2, 1],
+            [1, 1, 1, 1, 1, 1, 1],
+            [0, 1, 1, 1, 1, 1, 0]
+        ]
+    },
+    {
+        cols: 8, rows: 5,
+        map: [
+            [0, 0, 0, 3, 3, 0, 0, 0],
+            [0, 0, 2, 3, 3, 2, 0, 0],
+            [0, 2, 2, 3, 3, 2, 2, 0],
+            [1, 1, 1, 2, 2, 1, 1, 1],
+            [1, 0, 1, 0, 0, 1, 0, 1]
+        ]
+    },
+    {
+        cols: 9, rows: 5,
+        map: [
+            [3, 3, 3, 3, 3, 3, 3, 3, 3],
+            [3, 2, 2, 0, 0, 0, 2, 2, 3],
+            [2, 2, 1, 1, 1, 1, 1, 2, 2],
+            [1, 0, 1, 2, 2, 2, 1, 0, 1],
+            [1, 1, 1, 1, 1, 1, 1, 1, 1]
+        ]
+    }
+];
+
+const BRICK_COLORS = {
+    1: "#4b5263", 
+    2: "#d19a66", 
+    3: "#e06c75"  
+};
+
+function updateScoreboard() {
+    const listEl = document.getElementById("highScoresList");
+    listEl.innerHTML = "";
+    highScores.sort((a, b) => b.score - a.score);
+    highScores = highScores.slice(0, 5);
+    localStorage.setItem("breakout_highscores_clean", JSON.stringify(highScores));
+
+    highScores.forEach((s, i) => {
+        const li = document.createElement("li");
+        li.className = "score-item";
+        li.innerHTML = `<span>#${i + 1} <span class="player-name">${s.name}</span></span> <span>${s.score}</span>`;
+        listEl.appendChild(li);
+    });
+}
+
+function saveCurrentScore() {
+    if (score <= 0) return;
+    const currentName = playerName || "Oyuncu";
+    const existingIndex = highScores.findIndex(s => s.name.toLowerCase() === currentName.toLowerCase());
+
+    if (existingIndex !== -1) {
+        if (score > highScores[existingIndex].score) {
+            highScores[existingIndex].score = score;
+        }
+    } else {
+        highScores.push({ name: currentName, score: score });
+    }
+    updateScoreboard();
+}
+
+function loadLevel(levelIndex) {
+    if (levelIndex >= LEVELS.length) {
+        saveCurrentScore();
+        currentLevel = 0;
+        score = 0;
+        loadLevel(0);
+        return;
+    }
+
+    const lvl = LEVELS[levelIndex];
+    brickWidth = (canvas.width - (brickOffsetLeft * 2) - (brickPadding * (lvl.cols - 1))) / lvl.cols;
+    bricks = [];
+
+    for (let c = 0; c < lvl.cols; c++) {
+        bricks[c] = [];
+        for (let r = 0; r < lvl.rows; r++) {
+            const hp = lvl.map[r][c];
+            bricks[c][r] = { x: 0, y: 0, hp: hp };
+        }
+    }
+
+    ballLaunched = false;
+    balls = [{ 
+        x: paddle.x + paddle.width / 2, 
+        y: canvas.height - paddle.height - 10, 
+        dx: 3.5 * (Math.random() > 0.5 ? 1 : -1), 
+        dy: -3.5, 
+        radius: 6 
+    }];
+    powerups = [];
+    document.getElementById("levelVal").textContent = levelIndex + 1;
+}
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Right" || e.key === "ArrowRight") keys.right = true;
+    if (e.key === "Left" || e.key === "ArrowLeft") keys.left = true;
+    if ((e.key === " " || e.key === "ArrowUp") && !ballLaunched) ballLaunched = true;
+});
+
+document.addEventListener("keyup", (e) => {
+    if (e.key === "Right" || e.key === "ArrowRight") keys.right = false;
+    if (e.key === "Left" || e.key === "ArrowLeft") keys.left = false;
+});
+
+function spawnPowerup(x, y) {
+    const rand = Math.random();
+    if (rand < 0.20) {
+        powerups.push({ x: x, y: y, dy: 1.8, radius: 9, type: "x2" });
+    } else if (rand < 0.40) {
+        powerups.push({ x: x, y: y, dy: 1.8, radius: 9, type: "+1" });
+    }
+}
+
+function applyPowerup(type) {
+    if (type === "x2") {
+        const newBalls = [];
+        balls.forEach(ball => {
+            newBalls.push({
+                x: ball.x,
+                y: ball.y,
+                dx: -ball.dx + (Math.random() * 0.4 - 0.2),
+                dy: ball.dy,
+                radius: ball.radius
+            });
+        });
+        balls = balls.concat(newBalls);
+    } else if (type === "+1") {
+        balls.push({
+            x: paddle.x + paddle.width / 2,
+            y: canvas.height - paddle.height - 15,
+            dx: (Math.random() - 0.5) * 4,
+            dy: -3.5,
+            radius: 6
+        });
+    }
+}
+
+function update() {
+    if (keys.right && !keys.left) paddle.x += paddle.speed;
+    else if (keys.left && !keys.right) paddle.x -= paddle.speed;
+
+    if (paddle.x < 0) paddle.x = 0;
+    if (paddle.x + paddle.width > canvas.width) paddle.x = canvas.width - paddle.width;
+
+    if (!ballLaunched && balls.length > 0) {
+        balls[0].x = paddle.x + paddle.width / 2;
+        balls[0].y = canvas.height - paddle.height - 10;
+    }
+
+    for (let i = powerups.length - 1; i >= 0; i--) {
+        let p = powerups[i];
+        p.y += p.dy;
+
+        if (p.y + p.radius >= canvas.height - paddle.height && p.x >= paddle.x && p.x <= paddle.x + paddle.width) {
+            applyPowerup(p.type);
+            powerups.splice(i, 1);
+            continue;
+        }
+        if (p.y > canvas.height) powerups.splice(i, 1);
+    }
+
+    let activeBricksCount = 0;
+
+    if (ballLaunched) {
+        for (let b = balls.length - 1; b >= 0; b--) {
+            let ball = balls[b];
+            ball.x += ball.dx;
+            ball.y += ball.dy;
+
+            if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) ball.dx = -ball.dx;
+            if (ball.y - ball.radius < 0) ball.dy = -ball.dy;
+
+            if (ball.y + ball.radius >= canvas.height - paddle.height && ball.x >= paddle.x && ball.x <= paddle.x + paddle.width) {
+                ball.dy = -Math.abs(ball.dy);
+                let hitPoint = ball.x - (paddle.x + paddle.width / 2);
+                ball.dx = hitPoint * 0.08; 
+            }
+
+            if (ball.y - ball.radius > canvas.height) {
+                balls.splice(b, 1);
+                continue;
+            }
+
+            const lvl = LEVELS[currentLevel];
+            for (let c = 0; c < lvl.cols; c++) {
+                for (let r = 0; r < lvl.rows; r++) {
+                    let brick = bricks[c][r];
+                    if (brick.hp > 0) {
+                        activeBricksCount++;
+                        let bx = c * (brickWidth + brickPadding) + brickOffsetLeft;
+                        let by = r * (brickHeight + brickPadding) + brickOffsetTop;
+
+                        if (ball.x > bx && ball.x < bx + brickWidth && ball.y > by && ball.y < by + brickHeight) {
+                            ball.dy = -ball.dy;
+                            brick.hp--;
+                            score += 15;
+
+                            if (brick.hp === 0) {
+                                spawnPowerup(bx + brickWidth / 2, by + brickHeight);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        const lvl = LEVELS[currentLevel];
+        for (let c = 0; c < lvl.cols; c++) {
+            for (let r = 0; r < lvl.rows; r++) {
+                if (bricks[c][r].hp > 0) activeBricksCount++;
+            }
+        }
+    }
+
+    if (ballLaunched && balls.length === 0) {
+        saveCurrentScore();
+        score = 0;
+        loadLevel(currentLevel);
+        return;
+    }
+
+    if (activeBricksCount === 0) {
+        currentLevel++;
+        loadLevel(currentLevel);
+    }
+
+    document.getElementById("scoreVal").textContent = score;
+    document.getElementById("ballsVal").textContent = balls.length;
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#abb2bf";
+    ctx.fillRect(paddle.x, canvas.height - paddle.height, paddle.width, paddle.height);
+
+    const lvl = LEVELS[currentLevel];
+    for (let c = 0; c < lvl.cols; c++) {
+        for (let r = 0; r < lvl.rows; r++) {
+            let brick = bricks[c][r];
+            if (brick.hp > 0) {
+                let bx = c * (brickWidth + brickPadding) + brickOffsetLeft;
+                let by = r * (brickHeight + brickPadding) + brickOffsetTop;
+
+                ctx.fillStyle = BRICK_COLORS[brick.hp] || "#5c6370";
+                ctx.fillRect(bx, by, brickWidth, brickHeight);
+            }
+        }
+    }
+
+    balls.forEach(ball => {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff";
+        ctx.fill();
+        ctx.closePath();
+    });
+
+    powerups.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.type === "x2" ? "#e06c75" : "#98c379";
+        ctx.fill();
+        ctx.font = "bold 9px sans-serif";
+        ctx.fillStyle = "#121212";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.type, p.x, p.y);
+        ctx.closePath();
+    });
+}
+
+function gameLoop() {
+    update();
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+updateScoreboard();
+loadLevel(currentLevel);
+gameLoop();
+</script>
+</body>
+</html>
