@@ -313,16 +313,29 @@
             if(type === 'navy') document.getElementById('unit-icon-url').value = 'assets/navy.png';
         }
 
+        // YENİ GÜVENLİ API LOGIN ENTEGRASYONU
         async function checkLogin() {
-            if (document.getElementById('admin-pass').value === 'munadmin') {
-                document.getElementById('login-screen').style.display = 'none';
-                document.getElementById('admin-app').style.display = 'block';
-                await loadData();
-                setInterval(clientSideTick, 100); 
-                setInterval(syncDataToServer, 1000); 
-                setInterval(updateTimer, 1000);
-            } else {
-                alert('Hatalı Şifre!');
+            const password = document.getElementById('admin-pass').value;
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('admin-app').style.display = 'block';
+                    await loadData();
+                    setInterval(clientSideTick, 100); 
+                    setInterval(syncDataToServer, 1000); 
+                    setInterval(updateTimer, 1000);
+                } else {
+                    alert(result.error || 'Hatalı Şifre!');
+                }
+            } catch (e) {
+                alert('Bağlantı hatası!');
             }
         }
 
@@ -742,7 +755,7 @@
                         lng: e.latlng.lng,
                         radius: radius,
                         faction: faction,
-                        isPublic: false // Varsayılan olarak gizli başlar, tespit edilince açılır
+                        isPublic: false
                     });
                     document.getElementById('status-msg').innerText = `${faction.toUpperCase()} Hava Savunma (Gizli) kuruldu!`;
                 } else if (activeMode === 'n2' || activeMode === 'civil') {
@@ -782,7 +795,7 @@
                             moving: true,
                             isN2Mission: !isCivil,
                             isCivilFlight: isCivil,
-                            isPublic: pendingPublicVisibility, // Kalkış anındaki seçime göre
+                            isPublic: pendingPublicVisibility,
                             homeLat: startPos.lat,
                             homeLng: startPos.lng,
                             blastRadius: isCivil ? 0 : pendingN2Radius
