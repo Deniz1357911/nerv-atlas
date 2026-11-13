@@ -208,17 +208,21 @@
 
             if (appData && appData.defenses) {
                 appData.defenses.forEach(d => {
-                    let color = d.faction === 'nerv' ? '#00ff66' : '#ffcc00';
-                    const circle = L.circle([d.lat, d.lng], {
-                        radius: d.radius,
-                        color: color,
-                        fillColor: '#00aaff',
-                        fillOpacity: 0.1,
-                        weight: 2,
-                        dashArray: '4, 8',
-                        interactive: false
-                    }).addTo(map);
-                    defenseLayers.push(circle);
+                    // NERV kendi AA'sını her zaman görür; diğer tarafınkini ancak admin "Tespit Et" (isPublic=true) yaparsa görür
+                    const isOwn = (d.faction || 'nerv') === 'nerv';
+                    if (isOwn || d.isPublic) {
+                        let color = d.faction === 'nerv' ? '#00ff66' : '#ffcc00';
+                        const circle = L.circle([d.lat, d.lng], {
+                            radius: d.radius,
+                            color: color,
+                            fillColor: '#00aaff',
+                            fillOpacity: 0.1,
+                            weight: 2,
+                            dashArray: '4, 8',
+                            interactive: false
+                        }).addTo(map);
+                        defenseLayers.push(circle);
+                    }
                 });
             }
         }
@@ -229,7 +233,8 @@
             unitMarkers = {};
 
             if (appData.units) {
-                const visibleUnits = appData.units.filter(u => (u.faction || 'nerv') === 'nerv');
+                // NERV kendi birimlerini + isPublic olan (ortak/görünen) diğer birimleri görür
+                const visibleUnits = appData.units.filter(u => (u.faction || 'nerv') === 'nerv' || u.isPublic);
 
                 visibleUnits.forEach(u => {
                     let uIcon = L.icon({
@@ -238,7 +243,8 @@
                         iconAnchor: [21, 21]
                     });
 
-                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[NERV] ${u.name}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
+                    const factionLabel = (u.faction || 'nerv').toUpperCase();
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[${factionLabel}] ${u.name}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
                     unitMarkers[u.id] = marker;
                 });
             }

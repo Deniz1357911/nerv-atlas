@@ -46,7 +46,8 @@
                 <button onclick="setMode('seele')" style="color:var(--seele);">SEELE Üssü</button>
                 <button onclick="setMode('angel')" style="color:var(--alert);">Havari Ekle</button>
                 <button onclick="setMode('defense')" style="background:var(--defense); color:#000;">Savunma Kur</button>
-                <button onclick="setMode('n2')" style="background:var(--alert);">Bomber Gönder</button>
+                <button onclick="setMode('n2')" style="background:var(--alert);">Uçak Gönder</button>
+                <button onclick="setMode('civil')" style="background:#ffaa00; color:#000;">Sivil Uçak Gönder</button>
                 <button onclick="setMode('move_unit')" style="background:#00ffcc; color:#000;">Sevk Et</button>
                 
                 <label style="color:var(--accent); font-size:12px; margin-left:5px;">Üs:</label>
@@ -59,8 +60,13 @@
                     <option value="nerv">NERV AA</option>
                     <option value="seele">SEELE AA</option>
                 </select>
-                <input type="number" id="defense-radius" value="250000" style="width:70px; margin:0;">
-                <input type="number" id="n2-radius" value="100000" style="width:70px; margin:0;">
+                <input type="number" id="defense-radius" value="250000" style="width:70px; margin:0;" title="AA Menzili">
+                <input type="number" id="n2-radius" value="100000" style="width:70px; margin:0;" title="Bomba Yarıçapı">
+
+                <div style="display:flex; align-items:center; gap:4px; font-size:11px; color:#fff;" title="Uçak kalkışta iki tarafın haritasında görünsün mü?">
+                    <input type="checkbox" id="public-visibility-check" style="width:auto; margin:0;">
+                    <span>Uçak Ortak Görünsün</span>
+                </div>
 
                 <select id="speed-selector" onchange="changeSpeed()" style="width:60px; margin:0; background:#000; color:var(--accent);">
                     <option value="1">1x</option>
@@ -110,7 +116,7 @@
                     <div style="display:flex; gap:5px; margin-bottom:10px;">
                         <button type="button" onclick="setPresetIcon('assets/eva.png')" style="font-size:10px; padding:4px;">EVA</button>
                         <button type="button" onclick="setPresetIcon('assets/navy.png')" style="font-size:10px; padding:4px;">Donanma</button>
-                        <button type="button" onclick="setPresetIcon('assets/bomber.png')" style="font-size:10px; padding:4px;">Bomber</button>
+                        <button type="button" onclick="setPresetIcon('assets/bomber.png')" style="font-size:10px; padding:4px;">Uçak</button>
                     </div>
 
                     <button onclick="spawnUnit()" style="background:var(--accent); color:#000; margin-top:5px;">BİRİM EKLE</button>
@@ -211,6 +217,7 @@
         let waypointMarkers = [];
         let pendingN2Sender = null;
         let pendingN2Radius = 100000;
+        let pendingPublicVisibility = false;
 
         function toggleRouteMode() {
             const mode = document.querySelector('input[name="routeType"]:checked').value;
@@ -247,12 +254,13 @@
                 return;
             }
 
-            if (activeMode === 'n2') {
+            if (activeMode === 'n2' || activeMode === 'civil') {
                 const startPos = pendingN2Sender === 'nerv' ? appData.geo.nerv : appData.geo.seele;
+                const isCivil = activeMode === 'civil';
                 
                 appData.units.push({
-                    id: 'n2_bomber_' + Date.now(),
-                    name: `N2 Bomber`,
+                    id: (isCivil ? 'civil_flight_' : 'flight_') + Date.now(),
+                    name: `Uçak`,
                     faction: pendingN2Sender,
                     type: 'transport',
                     iconUrl: 'assets/bomber.png',
@@ -262,15 +270,17 @@
                     currentWaypointIndex: 0,
                     destLat: customWaypoints[0].lat,
                     destLng: customWaypoints[0].lng,
-                    speed: 2.0,
+                    speed: isCivil ? 1.1 : 2.0,
                     moving: true,
-                    isN2Mission: true,
+                    isN2Mission: !isCivil,
+                    isCivilFlight: isCivil,
+                    isPublic: pendingPublicVisibility,
                     isCustomRoute: true,
                     homeLat: startPos.lat,
                     homeLng: startPos.lng,
-                    blastRadius: pendingN2Radius
+                    blastRadius: isCivil ? 0 : pendingN2Radius
                 });
-                document.getElementById('status-msg').innerText = `N2 Bomber özel rota ile havalandı!`;
+                document.getElementById('status-msg').innerText = isCivil ? `Sivil Uçak özel rota ile havalandı!` : `Uçak özel rota ile havalandı!`;
             } else if (activeMode === 'move_unit' && selectedUnitId) {
                 const u = appData.units.find(item => item.id === selectedUnitId);
                 if (u) {
@@ -348,12 +358,12 @@
 
             appData.units.forEach(u => {
                 if (u.moving) {
-                    if (u.isN2Mission && appData.defenses) {
+                    if ((u.isN2Mission || u.isCivilFlight) && appData.defenses) {
                         for (let def of appData.defenses) {
-                            const isNervBomber = u.faction === 'nerv';
-                            const isSeeleBomber = u.faction === 'seele';
+                            const isNervPlane = u.faction === 'nerv';
+                            const isSeelePlane = u.faction === 'seele';
 
-                            if ((def.faction === 'nerv' && isNervBomber) || (def.faction === 'seele' && isSeeleBomber)) {
+                            if ((def.faction === 'nerv' && isNervPlane) || (def.faction === 'seele' && isSeelePlane)) {
                                 continue; 
                             }
 
@@ -369,7 +379,7 @@
                                     radius: 30000,
                                     time: new Date().toLocaleTimeString(),
                                     isWreckage: true,
-                                    text: 'Enkaz / Düşürülen Bomber'
+                                    text: 'Düşürülen Uçak Enkazı'
                                 });
                                 break;
                             }
@@ -405,6 +415,15 @@
                                         text: 'N2 Bomba Enkazı'
                                     });
                                     u.hasDropped = true;
+                                    u.destLat = u.homeLat;
+                                    u.destLng = u.homeLng;
+                                    u.moving = true;
+                                } else {
+                                    u.arrivedHome = true;
+                                }
+                            } else if (u.isCivilFlight && !u.destroyed) {
+                                if (!u.hasCompletedRoute) {
+                                    u.hasCompletedRoute = true;
                                     u.destLat = u.homeLat;
                                     u.destLng = u.homeLng;
                                     u.moving = true;
@@ -525,15 +544,28 @@
             let html = '';
             if (appData.defenses && appData.defenses.length > 0) {
                 appData.defenses.forEach((d, index) => {
+                    const visibilityTag = d.isPublic ? ' <span style="color:var(--accent);">(Tespit Edildi / Ortak)</span>' : ' <span style="color:#888;">(Gizli)</span>';
                     html += `<div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,170,255,0.15); padding:5px 8px; margin-bottom:4px; font-size:12px;">
-                        <span><b>${d.faction.toUpperCase()} AA</b> (${Math.round(d.radius/1000)} km)</span>
-                        <button onclick="deleteDefense(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0; border:none;">SİL</button>
+                        <span><b>${d.faction.toUpperCase()} AA</b> (${Math.round(d.radius/1000)} km)${visibilityTag}</span>
+                        <div style="display:flex; gap:4px;">
+                            <button onclick="toggleDefenseVisibility(${index})" style="background:${d.isPublic ? 'var(--seele)' : 'var(--accent)'}; color:#000; padding:2px 6px; font-size:10px; margin:0; border:none;">${d.isPublic ? 'GİZLE' : 'TESPİT ET (İŞARET AT)'}</button>
+                            <button onclick="deleteDefense(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0; border:none;">SİL</button>
+                        </div>
                     </div>`;
                 });
             } else {
                 html = '<span style="color:#777; font-size:12px;">Hava savunma yok.</span>';
             }
             document.getElementById('admin-defenses-list').innerHTML = html;
+        }
+
+        async function toggleDefenseVisibility(index) {
+            if (appData.defenses && appData.defenses[index]) {
+                appData.defenses[index].isPublic = !appData.defenses[index].isPublic;
+                await sendData();
+                updateMapElements();
+                renderDefensesList();
+            }
         }
 
         function renderAngelsList() {
@@ -603,8 +635,10 @@
                 appData.units.forEach((u, index) => {
                     const isSelected = selectedUnitId === u.id;
                     const factionTag = u.faction ? `[${u.faction.toUpperCase()}]` : '[NERV]';
+                    const secretTag = u.isCivilFlight ? ' <span style="color:#ffaa00;">(Sivil)</span>' : '';
+                    const visibilityTag = u.isPublic ? ' <span style="color:var(--accent);">[Ortak]</span>' : ' <span style="color:#888;">[Gizli]</span>';
                     html += `<div style="display:flex; justify-content:space-between; align-items:center; background:${isSelected?'rgba(0,255,102,0.3)':'rgba(138,43,226,0.15)'}; padding:5px 8px; margin-bottom:4px; font-size:12px; border:1px solid ${isSelected?'var(--accent)':'transparent'};">
-                        <span><b>${factionTag} ${u.name}</b> (${u.moving ? 'Hareket Halinde' : 'Sabit'})</span>
+                        <span><b>${factionTag} ${u.name}${secretTag}</b> ${visibilityTag} (${u.moving ? 'Hareket' : 'Sabit'})</span>
                         <div>
                             <button onclick="selectUnit('${u.id}')" style="background:${isSelected?'var(--accent)':'#8a2be2'}; color:${isSelected?'#000':'#fff'}; padding:2px 6px; font-size:10px; margin-right:4px;">${isSelected?'SEÇİLDİ':'SEÇ'}</button>
                             <button onclick="deleteUnit(${index})" style="background:var(--alert); padding:2px 6px; font-size:10px; margin:0;">SİL</button>
@@ -707,13 +741,16 @@
                         lat: e.latlng.lat,
                         lng: e.latlng.lng,
                         radius: radius,
-                        faction: faction
+                        faction: faction,
+                        isPublic: false // Varsayılan olarak gizli başlar, tespit edilince açılır
                     });
-                    document.getElementById('status-msg').innerText = `${faction.toUpperCase()} Hava Savunma kuruldu!`;
-                } else if (activeMode === 'n2') {
+                    document.getElementById('status-msg').innerText = `${faction.toUpperCase()} Hava Savunma (Gizli) kuruldu!`;
+                } else if (activeMode === 'n2' || activeMode === 'civil') {
                     pendingN2Sender = document.getElementById('n2-sender').value;
                     pendingN2Radius = parseInt(document.getElementById('n2-radius').value) || 100000;
+                    pendingPublicVisibility = document.getElementById('public-visibility-check').checked;
                     const startPos = pendingN2Sender === 'nerv' ? appData.geo.nerv : appData.geo.seele;
+                    const isCivil = activeMode === 'civil';
 
                     if (routeMode === 'custom') {
                         if (customWaypoints.length === 0) {
@@ -728,12 +765,12 @@
                         if (tempRoutePolyline) map.removeLayer(tempRoutePolyline);
                         tempRoutePolyline = L.polyline(customWaypoints, { color: '#ffcc00', weight: 3, dashArray: '5,5' }).addTo(map);
 
-                        document.getElementById('status-msg').innerText = `Bomber rotası için nokta eklendi (${customWaypoints.length}). Onaylayın.`;
+                        document.getElementById('status-msg').innerText = `Rota için nokta eklendi (${customWaypoints.length}). Onaylayın.`;
                         return;
                     } else {
                         appData.units.push({
-                            id: 'n2_bomber_' + Date.now(),
-                            name: `N2 Bomber`,
+                            id: (isCivil ? 'civil_flight_' : 'flight_') + Date.now(),
+                            name: `Uçak`,
                             faction: pendingN2Sender,
                             type: 'transport',
                             iconUrl: 'assets/bomber.png',
@@ -741,14 +778,16 @@
                             lng: startPos.lng,
                             destLat: e.latlng.lat,
                             destLng: e.latlng.lng,
-                            speed: 2.0,
+                            speed: isCivil ? 1.1 : 2.0,
                             moving: true,
-                            isN2Mission: true,
+                            isN2Mission: !isCivil,
+                            isCivilFlight: isCivil,
+                            isPublic: pendingPublicVisibility, // Kalkış anındaki seçime göre
                             homeLat: startPos.lat,
                             homeLng: startPos.lng,
-                            blastRadius: pendingN2Radius
+                            blastRadius: isCivil ? 0 : pendingN2Radius
                         });
-                        document.getElementById('status-msg').innerText = `N2 Bomber en kısa yoldan havalandı!`;
+                        document.getElementById('status-msg').innerText = isCivil ? `Sivil Uçak havalandı!` : `Uçak havalandı!`;
                     }
                 } else if (activeMode === 'move_unit' && selectedUnitId) {
                     const u = appData.units.find(item => item.id === selectedUnitId);
@@ -864,7 +903,6 @@
                         iconAnchor: [21, 21]
                     });
 
-                    // Eğer tıklanan nesne bir üs veya karargah ise isim çıkmasını engellemek için sadece birimlere özel popup veriyoruz
                     const factionName = u.faction ? u.faction.toUpperCase() : 'NERV';
                     const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[${factionName}] ${u.name}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
                     unitMarkers[u.id] = marker;
@@ -895,14 +933,13 @@
             await sendData();
         }
 
-        // Bilgisayardan seçilen resmi Base64'e çeviren yardımcı fonksiyon
         function getFileAsBase64(fileInputId) {
             return new Promise((resolve) => {
                 const fileInput = document.getElementById(fileInputId);
                 if (fileInput.files && fileInput.files[0]) {
                     const reader = new FileReader();
                     reader.onload = function(e) {
-                        resolve(e.target.result); // Base64 string
+                        resolve(e.target.result);
                     };
                     reader.readAsDataURL(fileInput.files[0]);
                 } else {

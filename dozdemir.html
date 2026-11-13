@@ -114,9 +114,36 @@
             color: #666;
             text-align: center;
         }
+
+        /* Müzik Kontrol Butonu */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e1e1e;
+            border: 1px solid #2d2d2d;
+            color: #aaa;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-family: inherit;
+            transition: 0.15s;
+        }
+        .music-btn:hover {
+            background: #252525;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
+
+<!-- ARKA PLAN MÜZİĞİ İÇİN AUDIO ETİKETİ -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">Müzik: Kapalı 🔇</button>
 
 <div class="main-container">
     <div class="stats">
@@ -142,6 +169,24 @@ const ctx = canvas.getContext("2d");
 
 canvas.width = Math.min(window.innerWidth * 0.65, 800);
 canvas.height = 500;
+
+// Müzik Açma / Kapama Fonksiyonu
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.4; // Ses seviyesi (%40)
+
+function toggleMusic() {
+    const btn = document.getElementById("musicToggleBtn");
+    if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+            btn.textContent = "Müzik: Açık 🔊";
+        }).catch(err => {
+            alert("Müzik dosyası bulunamadı ya da oynatılamadı. Dosya adını kontrol edin!");
+        });
+    } else {
+        bgMusic.pause();
+        btn.textContent = "Müzik: Kapalı 🔇";
+    }
+}
 
 let score = 0;
 let currentLevel = 0;
