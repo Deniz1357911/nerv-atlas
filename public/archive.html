@@ -213,13 +213,28 @@
     <script>
         let latestData = null;
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[character]));
+        }
+
+        function safeImageUrl(value) {
+            const url = String(value ?? '');
+            return /^(assets\/|data:image\/(?:gif|jpe?g|png|webp);base64,)/i.test(url) ? url : '';
+        }
+
+        function encodeImageUrl(value) {
+            return encodeURIComponent(safeImageUrl(value)).replace(/'/g, '%27');
+        }
+
         async function checkLogin() {
             const password = document.getElementById('admin-pass').value;
             try {
                 const response = await fetch('/api/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ password })
+                    body: JSON.stringify({ password, role: 'admin' })
                 });
                 const result = await response.json();
 
@@ -251,9 +266,9 @@
             nervItems.forEach((item, index) => {
                 nervHtml += `
                     <div class="update-card nerv-card">
-                        <div class="update-meta" style="color:var(--nerv);">[${item.date || ''} - ${item.time || ''}]</div>
-                        <div style="white-space: pre-wrap; line-height:1.4;">${item.text || ''}</div>
-                        ${item.img ? `<img src="${item.img}" class="update-img" onclick="openLightbox('${item.img}')" alt="Görsel">` : ''}
+                        <div class="update-meta" style="color:var(--nerv);">[${escapeHtml(item.date)} - ${escapeHtml(item.time)}]</div>
+                        <div style="white-space: pre-wrap; line-height:1.4;">${escapeHtml(item.text)}</div>
+                        ${safeImageUrl(item.img) ? `<img src="${escapeHtml(safeImageUrl(item.img))}" class="update-img" onclick="openLightbox('${encodeImageUrl(item.img)}')" alt="Görsel">` : ''}
                     </div>
                 `;
             });
@@ -265,17 +280,17 @@
             seeleItems.forEach((item, index) => {
                 seeleHtml += `
                     <div class="update-camp seele-card update-card">
-                        <div class="update-meta" style="color:var(--seele);">[${item.date || ''} - ${item.time || ''}]</div>
-                        <div style="white-space: pre-wrap; line-height:1.4;">${item.text || ''}</div>
-                        ${item.img ? `<img src="${item.img}" class="update-img" onclick="openLightbox('${item.img}')" alt="Görsel">` : ''}
+                        <div class="update-meta" style="color:var(--seele);">[${escapeHtml(item.date)} - ${escapeHtml(item.time)}]</div>
+                        <div style="white-space: pre-wrap; line-height:1.4;">${escapeHtml(item.text)}</div>
+                        ${safeImageUrl(item.img) ? `<img src="${escapeHtml(safeImageUrl(item.img))}" class="update-img" onclick="openLightbox('${encodeImageUrl(item.img)}')" alt="Görsel">` : ''}
                     </div>
                 `;
             });
             document.getElementById('seele-feed').innerHTML = seeleHtml || '<span style="color:#666;">Kayıt yok.</span>';
         }
 
-        function openLightbox(imgSrc) {
-            document.getElementById('lightbox-img').src = imgSrc;
+        function openLightbox(encodedImgSrc) {
+            document.getElementById('lightbox-img').src = decodeURIComponent(encodedImgSrc);
             document.getElementById('lightbox').style.display = 'flex';
         }
 

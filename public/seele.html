@@ -106,12 +106,33 @@
         let defenseLayers = [];
         let unitMarkers = {};
 
-        async function checkLogin() {
-            const res = await fetch('/api/data');
-            appData = await res.json();
-            const pass = document.getElementById('seele-pass').value;
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, character => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[character]));
+        }
 
-            if (pass === appData.passwords.seele_user) {
+        function safeImageUrl(value) {
+            const url = String(value ?? '');
+            return /^(assets\/|data:image\/(?:gif|jpe?g|png|webp);base64,)/i.test(url) ? url : '';
+        }
+
+        function encodeImageUrl(value) {
+            return encodeURIComponent(safeImageUrl(value)).replace(/'/g, '%27');
+        }
+
+        async function checkLogin() {
+            const pass = document.getElementById('seele-pass').value;
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password: pass, role: 'seele' })
+            });
+            const result = await response.json();
+
+            if (result.success) {
+                const res = await fetch('/api/data');
+                appData = await res.json();
                 document.getElementById('login-screen').style.display = 'none';
                 document.getElementById('seele-app').style.display = 'block';
                 initMap();
@@ -119,7 +140,7 @@
                 setInterval(pollData, 1000);
                 setInterval(updateTimer, 1000);
             } else {
-                alert('Geçersiz SEELE Şifresi!');
+                alert(result.error || 'Geçersiz SEELE Şifresi!');
             }
         }
 
@@ -174,7 +195,7 @@
             if (g.angels && Array.isArray(g.angels)) {
                 g.angels.forEach(angel => {
                     const angelIcon = L.icon({ iconUrl: 'assets/angel_icon.png', iconSize: [54, 54], iconAnchor: [27, 27], popupAnchor: [0, -27] });
-                    const m = L.marker([angel.lat, angel.lng], { icon: angelIcon }).addTo(map).bindPopup(`<b>${angel.name}</b>`);
+                    const m = L.marker([angel.lat, angel.lng], { icon: angelIcon }).addTo(map).bindPopup(`<b>${escapeHtml(angel.name)}</b>`);
                     markers.angels[angel.id] = m;
 
                     const angelLatLng = L.latLng(angel.lat, angel.lng);
@@ -194,9 +215,10 @@
             let html = '';
             if (appData.seele_items && appData.seele_items.length > 0) {
                 appData.seele_items.forEach(item => {
-                    let imgHtml = item.img ? `<div style="margin-top:8px;"><img src="${item.img}" class="update-img" onclick="openLightbox('${item.img}')" alt="Görsel"></div>` : '';
+                    const imageUrl = safeImageUrl(item.img);
+                    let imgHtml = imageUrl ? `<div style="margin-top:8px;"><img src="${escapeHtml(imageUrl)}" class="update-img" onclick="openLightbox('${encodeImageUrl(imageUrl)}')" alt="Görsel"></div>` : '';
                     html += `<div style="background:rgba(255,204,0,0.15); padding:10px; margin-bottom:8px; border-radius:4px; font-size:13px;">
-                        <b style="color:var(--accent);">[${item.date || ''} ${item.time}]</b> ${item.text || ''}
+                        <b style="color:var(--accent);">[${escapeHtml(item.date)} ${escapeHtml(item.time)}]</b> ${escapeHtml(item.text)}
                         ${imgHtml}
                     </div>`;
                 });
@@ -206,8 +228,8 @@
             document.getElementById('seele-updates-container').innerHTML = html;
         }
 
-        function openLightbox(imgSrc) {
-            document.getElementById('lightbox-img').src = imgSrc;
+        function openLightbox(encodedImgSrc) {
+            document.getElementById('lightbox-img').src = decodeURIComponent(encodedImgSrc);
             document.getElementById('lightbox').style.display = 'flex';
         }
 
@@ -274,7 +296,7 @@
                         iconAnchor: [21, 21]
                     });
 
-                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[SEELE] ${u.name}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
+                    const marker = L.marker([u.lat, u.lng], { icon: uIcon }).addTo(map).bindPopup(`<b>[SEELE] ${escapeHtml(u.name)}</b><br>Durum: ${u.moving ? 'Hareket Halinde' : 'Sabit'}`);
                     unitMarkers[u.id] = marker;
                 });
             }

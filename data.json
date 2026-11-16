@@ -46,5 +46,63 @@
   "craters": [],
   "units": [],
   "speedMultiplier": 10,
-  "defenses": []
+  "defenses": [],
+  "access_logs": [
+    {
+      "time": "01:07:24",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:07:23",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:07:17",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/seele.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:07:16",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:07:08",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:07:05",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:40:44",
+      "date": "14.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "01:39:08",
+      "date": "14.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    }
+  ]
 }

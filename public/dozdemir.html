@@ -285,7 +285,15 @@ function updateScoreboard() {
     highScores.forEach((s, i) => {
         const li = document.createElement("li");
         li.className = "score-item";
-        li.innerHTML = `<span>#${i + 1} <span class="player-name">${s.name}</span></span> <span>${s.score}</span>`;
+        const rank = document.createElement("span");
+        rank.textContent = `#${i + 1} `;
+        const player = document.createElement("span");
+        player.className = "player-name";
+        player.textContent = s.name;
+        const scoreValue = document.createElement("span");
+        scoreValue.textContent = s.score;
+        rank.appendChild(player);
+        li.append(rank, scoreValue);
         listEl.appendChild(li);
     });
 }
