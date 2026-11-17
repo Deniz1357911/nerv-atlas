@@ -14,6 +14,7 @@ const SESSION_SECRET = process.env.SESSION_SECRET;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const DATABASE_URL = process.env.DATABASE_URL;
 const useDatabase = Boolean(DATABASE_URL);
+app.set('trust proxy', 1);
 const pool = useDatabase ? new Pool({
     connectionString: DATABASE_URL,
     ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }
@@ -45,7 +46,7 @@ app.use(session({
 
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 10,
+    limit: 3000,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     message: { error: 'Çok fazla giriş denemesi. Lütfen daha sonra tekrar deneyin.' }
