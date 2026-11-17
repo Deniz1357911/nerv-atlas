@@ -167,10 +167,6 @@
                     <div id="admin-craters-list" style="max-height: 100px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--alert);"></div>
                 </div>
                 
-                <hr style="border-color:#333; margin:20px 0;">
-                <label style="color:var(--accent);">NERV Şifresi:</label>
-                <input type="text" id="new-nerv-pass">
-                <button onclick="updatePassword('nerv')" style="background:#170d2c; border-color:var(--accent);">ŞİFREYİ GÜNCELLE</button>
             </div>
 
             <div class="card">
@@ -192,10 +188,6 @@
                     <div id="admin-seele-updates" style="max-height: 120px; overflow-y: auto; background: #000; padding: 10px; border-radius: 4px; border: 1px solid var(--seele);"></div>
                 </div>
 
-                <hr style="border-color:#333; margin:20px 0;">
-                <label style="color:var(--seele);">SEELE Şifresi:</label>
-                <input type="text" id="new-seele-pass">
-                <button onclick="updatePassword('seele')" style="background:#33000a; border-color:var(--seele); color:var(--seele);">ŞİFREYİ GÜNCELLE</button>
             </div>
         </div>
     </div>
@@ -344,7 +336,11 @@
                     document.getElementById('admin-app').style.display = 'block';
                     await loadData();
                     setInterval(clientSideTick, 100); 
-                    setInterval(syncDataToServer, 1000); 
+                    setInterval(() => {
+                        if (appData && appData.units && appData.units.some(unit => unit.moving)) {
+                            syncDataToServer();
+                        }
+                    }, 1000);
                     setInterval(updateTimer, 1000);
                 } else {
                     alert(result.error || 'Hatalı Şifre!');
@@ -515,8 +511,6 @@
             document.getElementById('seele-sav').value = s.sav;
 
             document.getElementById('speed-selector').value = appData.speedMultiplier || 1;
-            document.getElementById('new-nerv-pass').value = appData.passwords.nerv_user;
-            document.getElementById('new-seele-pass').value = appData.passwords.seele_user;
 
             renderAdminPanels();
         }
@@ -1030,19 +1024,15 @@
             alert('SEELE Güncellendi!');
         }
 
-        async function updatePassword(type) {
-            if(type === 'nerv') appData.passwords.nerv_user = document.getElementById('new-nerv-pass').value;
-            else appData.passwords.seele_user = document.getElementById('new-seele-pass').value;
-            await sendData();
-            alert('Şifre Değiştirildi!');
-        }
-
         async function sendData() {
-            await fetch('/api/data', {
+            const response = await fetch('/api/data', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(appData)
             });
+            if (!response.ok) {
+                throw new Error(`Veri kaydedilemedi (${response.status}).`);
+            }
         }
     </script>
 </body>
