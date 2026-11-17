@@ -12,6 +12,8 @@ const PORT = process.env.PORT || 3000;
 const DATA_FILE = path.join(__dirname, 'data.json');
 const SESSION_SECRET = process.env.SESSION_SECRET;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const NERV_PASSWORD = process.env.NERV_PASSWORD;
+const SEELE_PASSWORD = process.env.SEELE_PASSWORD;
 const DATABASE_URL = process.env.DATABASE_URL;
 const useDatabase = Boolean(DATABASE_URL);
 app.set('trust proxy', 1);
@@ -182,7 +184,11 @@ app.post('/api/login', loginLimiter, async (req, res) => {
     try {
         const appData = await readData();
         const passwords = appData.passwords || {};
-        const expectedPassword = role === 'admin' ? ADMIN_PASSWORD : passwords[`${role}_user`];
+        const expectedPassword = role === 'admin'
+            ? ADMIN_PASSWORD
+            : role === 'nerv'
+                ? (NERV_PASSWORD || passwords.nerv_user)
+                : (SEELE_PASSWORD || passwords.seele_user);
         if (typeof expectedPassword !== 'string') {
             return res.status(500).json({ error: 'Giriş yapılandırması eksik.' });
         }
