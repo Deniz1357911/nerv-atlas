@@ -1,0 +1,1010 @@
+{
+  "version": 1,
+  "targets": [
+    "public"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "public/admin_map.html",
+      "file": "public/admin_map.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+      "line": 6,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 39,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "link",
+      "value": "archive.html",
+      "line": 40,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "field",
+      "value": "routeType",
+      "line": 85,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "field",
+      "value": "routeType",
+      "line": 86,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick checkLogin",
+      "line": 30,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 46,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 47,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 48,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 49,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 50,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 51,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setMode",
+      "line": 52,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange changeSpeed",
+      "line": 72,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange toggleRouteMode",
+      "line": 85,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange toggleRouteMode",
+      "line": 86,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick finishCustomRoute",
+      "line": 89,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick cancelCustomRoute",
+      "line": 90,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onchange updateDefaultIcon",
+      "line": 109,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setPresetIcon",
+      "line": 118,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setPresetIcon",
+      "line": 119,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick setPresetIcon",
+      "line": 120,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick spawnUnit",
+      "line": 123,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick saveNervData",
+      "line": 159,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick saveSeeleData",
+      "line": 185,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteItem",
+      "line": 533,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteItem",
+      "line": 544,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteCrater",
+      "line": 557,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleDefenseVisibility",
+      "line": 574,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteDefense",
+      "line": 575,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick renameAngel",
+      "line": 601,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteSingleAngel",
+      "line": 602,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick selectUnit",
+      "line": 666,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteUnit",
+      "line": 667,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick renameAngel",
+      "line": 867,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick deleteSingleAngel",
+      "line": 868,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-screen",
+      "line": 26,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-pass",
+      "line": 29,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-app",
+      "line": 34,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "live-timer",
+      "line": 38,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "n2-sender",
+      "line": 55,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "defense-faction",
+      "line": 60,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "defense-radius",
+      "line": 64,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "n2-radius",
+      "line": 65,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "public-visibility-check",
+      "line": 68,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "speed-selector",
+      "line": 72,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "status-msg",
+      "line": 79,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "custom-route-controls",
+      "line": 87,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "waypoint-count",
+      "line": 88,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "map",
+      "line": 95,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "unit-name",
+      "line": 100,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "unit-faction",
+      "line": 103,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "unit-type",
+      "line": 109,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "unit-icon-url",
+      "line": 115,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-units-list",
+      "line": 128,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-angels-list",
+      "line": 134,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-defenses-list",
+      "line": 139,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-eko",
+      "line": 147,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-mor",
+      "line": 147,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-sav",
+      "line": 147,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-layers",
+      "line": 148,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-m1",
+      "line": 150,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-m2",
+      "line": 150,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-m3",
+      "line": 150,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-edit-time",
+      "line": 154,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-edit-date",
+      "line": 155,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-file-input",
+      "line": 157,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-dir",
+      "line": 158,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-nerv-updates",
+      "line": 163,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-craters-list",
+      "line": 168,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-eko",
+      "line": 176,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-mor",
+      "line": 176,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-sav",
+      "line": 176,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-edit-time",
+      "line": 180,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-edit-date",
+      "line": 181,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-file-input",
+      "line": 183,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-dir",
+      "line": 184,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-seele-updates",
+      "line": 189,
+      "file": "public/admin_map.html"
+    },
+    {
+      "kind": "file",
+      "value": "public/archive.html",
+      "file": "public/archive.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 177,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick checkLogin",
+      "line": 175,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeLightbox",
+      "line": 183,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick downloadArchive",
+      "line": 191,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openLightbox",
+      "line": 271,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openLightbox",
+      "line": 285,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-screen",
+      "line": 171,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "admin-pass",
+      "line": 174,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox",
+      "line": 183,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-img",
+      "line": 184,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "archive-app",
+      "line": 188,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "session-name",
+      "line": 190,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-feed",
+      "line": 198,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-feed",
+      "line": 206,
+      "file": "public/archive.html"
+    },
+    {
+      "kind": "file",
+      "value": "public/dozdemir.html",
+      "file": "public/dozdemir.html",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onclick toggleMusic",
+      "line": 146,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick askPlayerName",
+      "line": 163,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "bgMusic",
+      "line": 142,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "musicToggleBtn",
+      "line": 146,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "levelVal",
+      "line": 150,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "scoreVal",
+      "line": 151,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "ballsVal",
+      "line": 152,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "gameCanvas",
+      "line": 154,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "highScoresList",
+      "line": 161,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "id",
+      "value": "currentPlayer",
+      "line": 163,
+      "file": "public/dozdemir.html"
+    },
+    {
+      "kind": "file",
+      "value": "public/dozdemir2.html",
+      "file": "public/dozdemir2.html",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "scoreVal",
+      "line": 49,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "highVal",
+      "line": 50,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "waveVal",
+      "line": 53,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "livesVal",
+      "line": 54,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "gameCanvas",
+      "line": 60,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "overlay",
+      "line": 63,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "overlayTitle",
+      "line": 64,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "overlaySubtitle",
+      "line": 65,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "instructions",
+      "line": 69,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "startBtn",
+      "line": 78,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "stageBadges",
+      "line": 87,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "btnLeft",
+      "line": 93,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "btnRight",
+      "line": 94,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "id",
+      "value": "btnFire",
+      "line": 96,
+      "file": "public/dozdemir2.html"
+    },
+    {
+      "kind": "file",
+      "value": "public/index.html",
+      "file": "public/index.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "nerv.html",
+      "line": 25,
+      "file": "public/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "seele.html",
+      "line": 26,
+      "file": "public/index.html"
+    },
+    {
+      "kind": "link",
+      "value": "admin_map.html",
+      "line": 27,
+      "file": "public/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick saveRole",
+      "line": 25,
+      "file": "public/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick saveRole",
+      "line": 26,
+      "file": "public/index.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick saveRole",
+      "line": 27,
+      "file": "public/index.html"
+    },
+    {
+      "kind": "file",
+      "value": "public/nerv.html",
+      "file": "public/nerv.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+      "line": 6,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 74,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick checkLogin",
+      "line": 58,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeLightbox",
+      "line": 63,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openLightbox",
+      "line": 228,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-screen",
+      "line": 54,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-pass",
+      "line": 57,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox",
+      "line": 63,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-img",
+      "line": 64,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-app",
+      "line": 67,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "proximity-alert",
+      "line": 68,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "live-timer",
+      "line": 73,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "map",
+      "line": 80,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-eko",
+      "line": 86,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-mor",
+      "line": 87,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-sav",
+      "line": 88,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-layers",
+      "line": 89,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-m1",
+      "line": 91,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-m2",
+      "line": 92,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-m3",
+      "line": 93,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "id",
+      "value": "nerv-updates-container",
+      "line": 98,
+      "file": "public/nerv.html"
+    },
+    {
+      "kind": "file",
+      "value": "public/seele.html",
+      "file": "public/seele.html",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+      "line": 6,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "link",
+      "value": "index.html",
+      "line": 74,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick checkLogin",
+      "line": 58,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick closeLightbox",
+      "line": 63,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "handler",
+      "value": "onclick openLightbox",
+      "line": 219,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "login-screen",
+      "line": 54,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-pass",
+      "line": 57,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox",
+      "line": 63,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "lightbox-img",
+      "line": 64,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-app",
+      "line": 67,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "proximity-alert",
+      "line": 68,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "live-timer",
+      "line": 73,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "map",
+      "line": 80,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-eko",
+      "line": 86,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-mor",
+      "line": 87,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "s-sav",
+      "line": 88,
+      "file": "public/seele.html"
+    },
+    {
+      "kind": "id",
+      "value": "seele-updates-container",
+      "line": 93,
+      "file": "public/seele.html"
+    }
+  ]
+}

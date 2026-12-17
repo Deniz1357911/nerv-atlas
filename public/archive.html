@@ -2,234 +2,86 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arşiv</title>
-    <style>
-        :root { 
-            --primary: #080314; 
-            --nerv: #00ff66; 
-            --seele: #ffcc00; 
-            --border: #8a2be2;
-        }
-        body { 
-            font-family: 'Courier New', monospace; 
-            background: var(--primary); 
-            color: #fff; 
-            margin: 0; 
-            padding: 20px; 
-            font-weight: bold; 
-        }
-        .container { 
-            max-width: 1400px; 
-            margin: 0 auto; 
-            background: #120a21; 
-            padding: 25px; 
-            border-radius: 8px; 
-            border: 2px solid var(--nerv); 
-        }
-        .header {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-            border-bottom: 2px solid var(--border);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-            gap: 10px;
-        }
-        .btn {
-            background: #170d2c;
-            color: var(--nerv);
-            border: 1px solid var(--nerv);
-            padding: 8px 16px;
-            text-decoration: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-family: inherit;
-            font-weight: bold;
-            font-size: 13px;
-        }
-        .btn:hover {
-            background: var(--nerv);
-            color: #000;
-        }
-        .session-input {
-            background: #170d2c;
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 8px 12px;
-            border-radius: 4px;
-            font-family: inherit;
-            font-weight: bold;
-            text-align: center;
-            width: 160px;
-            outline: none;
-        }
-        .session-input::placeholder {
-            color: #888;
-        }
-        .cabinets-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-        .cabinet-box {
-            background: #05020c;
-            border-radius: 6px;
-            padding: 18px;
-            height: 600px;
-            display: flex;
-            flex-direction: column;
-        }
-        .nerv-box { border: 2px solid var(--nerv); }
-        .seele-box { border: 2px solid var(--seele); }
-        
-        .feed-scroll {
-            overflow-y: auto;
-            flex: 1;
-            padding-right: 6px;
-        }
-        .update-card {
-            background: rgba(255, 255, 255, 0.04);
-            padding: 12px;
-            border-radius: 4px;
-            margin-bottom: 12px;
-        }
-        .nerv-card { border-left: 4px solid var(--nerv); }
-        .seele-card { border-left: 4px solid var(--seele); }
-
-        .update-meta {
-            font-size: 12px;
-            opacity: 0.8;
-            margin-bottom: 6px;
-        }
-        .update-img {
-            max-width: 100%;
-            max-height: 220px;
-            border-radius: 4px;
-            margin-top: 8px;
-            border: 1px solid #444;
-            display: block;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        .update-img:hover {
-            opacity: 0.85;
-        }
-
-        /* LIGHTBOX (BÜYÜK EKRAN FOTO) */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.9);
-            z-index: 10000;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-        }
-        .lightbox img {
-            max-width: 90%;
-            max-height: 90vh;
-            border: 2px solid var(--nerv);
-            border-radius: 6px;
-        }
-
-        /* GİRİŞ EKRANI */
-        .login-screen {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            border: 10px solid var(--nerv);
-        }
-        .login-box {
-            background: #120a21;
-            padding: 40px;
-            border: 2px solid var(--nerv);
-            text-align: center;
-            width: 320px;
-            border-radius: 8px;
-        }
-        input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            background: #170d2c;
-            border: 1px solid var(--border);
-            color: #fff;
-            border-radius: 4px;
-            font-family: inherit;
-            margin-bottom: 15px;
-            box-sizing: border-box;
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="styles/tactical.css">
 </head>
-<body>
-    <!-- GİRİŞ EKRANI -->
+<body data-theme="admin">
     <div class="login-screen" id="login-screen">
         <div class="login-box">
-            <h3 style="color:var(--nerv); margin-top:0;">YETKİLİ GİRİŞİ</h3>
-            <input type="password" id="admin-pass" placeholder="Admin Şifresi">
-            <button class="btn" onclick="checkLogin()" style="width:100%;">GİRİŞ</button>
-            <div style="margin-top:15px;">
-                <a href="index.html" style="color:#aaa; font-size:11px; text-decoration:none;">← Ana Menü</a>
+            <h1>YETKİLİ GİRİŞİ</h1>
+            <form onsubmit="event.preventDefault();">
+                <div class="form-field">
+                    <label class="form-label" for="admin-pass">Admin Şifresi</label>
+                    <input type="password" id="admin-pass" autocomplete="current-password" required>
+                </div>
+                <div id="login-error" class="form-error" role="alert" style="display:none;"></div>
+                <button type="submit" class="btn-primary btn-block" onclick="checkLogin()">GİRİŞ</button>
+            </form>
+            <div class="login-footer">
+                <a href="index.html" class="login-back-link">← Ana Menü</a>
             </div>
         </div>
     </div>
 
-    <!-- LIGHTBOX MODAL -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <dialog class="lightbox" id="lightbox" aria-label="Büyük görsel önizleme">
+        <div class="lightbox-toolbar">
+            <button type="button" class="btn-sm" onclick="closeLightbox()" aria-label="Görseli kapat">Kapat</button>
+        </div>
         <img id="lightbox-img" src="" alt="Büyük Görsel">
-    </div>
+    </dialog>
 
-    <!-- ANA ARŞİV İÇERİĞİ -->
-    <div class="container" id="archive-app" style="display:none;">
-        <div class="header">
-            <input type="text" id="session-name" class="session-input" placeholder="Oturum Adı (Örn: Oturum-1)">
-            <button class="btn" onclick="downloadArchive()">İNDİR</button>
-        </div>
-
-        <div class="cabinets-grid">
-            <!-- NERV -->
-            <div class="cabinet-box nerv-box">
-                <h3 style="color:var(--nerv); margin-top:0; border-bottom:1px solid #1f3d2b; padding-bottom:8px;">NERV</h3>
-                <div class="feed-scroll" id="nerv-feed">
-                    <span style="color:#666;">Yükleniyor...</span>
+    <main class="app-shell">
+        <div class="container" id="archive-app" style="display:none;">
+            <header class="topbar">
+                <h1>ARŞİV</h1>
+                <div class="archive-controls">
+                    <label class="sr-only" for="session-name">Oturum Adı</label>
+                    <input type="text" id="session-name" class="session-input" placeholder="Oturum Adı (Örn: Oturum-1)">
+                    <button type="button" class="btn-primary" onclick="downloadArchive()">İNDİR</button>
+                    <a href="admin_map.html" class="btn">Admin Paneli</a>
+                    <a href="index.html" class="btn">Ana Menü</a>
+                    <button type="button" onclick="handleLogout()">Çıkış</button>
                 </div>
-            </div>
+            </header>
 
-            <!-- SEELE -->
-            <div class="cabinet-box seele-box">
-                <h3 style="color:var(--seele); margin-top:0; border-bottom:1px solid #3d3314; padding-bottom:8px;">SEELE</h3>
-                <div class="feed-scroll" id="seele-feed">
-                    <span style="color:#666;">Yükleniyor...</span>
-                </div>
+            <div class="cabinets-grid">
+                <section class="cabinet-box nerv-box" aria-label="NERV arşivi">
+                    <h2 class="cabinet-title-nerv">NERV</h2>
+                    <div class="feed-scroll" id="nerv-feed">
+                        <p class="empty-state">Yükleniyor...</p>
+                    </div>
+                </section>
+
+                <section class="cabinet-box seele-box" aria-label="SEELE arşivi">
+                    <h2 class="cabinet-title-seele">SEELE</h2>
+                    <div class="feed-scroll" id="seele-feed">
+                        <p class="empty-state">Yükleniyor...</p>
+                    </div>
+                </section>
             </div>
         </div>
-    </div>
+    </main>
 
+    <script src="scripts/common.js"></script>
     <script>
         let latestData = null;
 
-        function escapeHtml(value) {
-            return String(value ?? '').replace(/[&<>"']/g, character => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-            }[character]));
+        function showLoginError(message) {
+            const box = document.getElementById('login-error');
+            box.textContent = message;
+            box.style.display = message ? 'block' : 'none';
         }
 
-        function safeImageUrl(value) {
-            const url = String(value ?? '');
-            return /^(assets\/|data:image\/(?:gif|jpe?g|png|webp);base64,)/i.test(url) ? url : '';
-        }
-
-        function encodeImageUrl(value) {
-            return encodeURIComponent(safeImageUrl(value)).replace(/'/g, '%27');
+        async function enterArchive() {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('archive-app').style.display = 'block';
+            await fetchArchive();
         }
 
         async function checkLogin() {
             const password = document.getElementById('admin-pass').value;
+            showLoginError('');
             try {
                 const response = await fetch('/api/login', {
                     method: 'POST',
@@ -238,73 +90,83 @@
                 });
                 const result = await response.json();
 
-                if (result.success) {
-                    document.getElementById('login-screen').style.display = 'none';
-                    document.getElementById('archive-app').style.display = 'block';
-                    fetchArchive();
+                if (response.ok && result.success) {
+                    await enterArchive();
                 } else {
-                    alert('Hatalı Şifre!');
+                    showLoginError(result.error || 'Hatalı şifre.');
                 }
-            } catch (e) {
-                alert('Bağlantı hatası!');
+            } catch (error) {
+                showLoginError('Sunucuya bağlanılamadı.');
             }
         }
 
+        async function handleLogout() {
+            await logoutSession();
+        }
+
         async function fetchArchive() {
+            const errorHtml = '<div class="form-error">Arşiv verileri alınamadı. <button type="button" class="btn-sm" onclick="fetchArchive()">Tekrar Dene</button></div>';
             try {
-                const res = await fetch('/api/data');
+                const res = await fetch('/api/data', { cache: 'no-store' });
+                if (res.status === 401) {
+                    document.getElementById('archive-app').style.display = 'none';
+                    document.getElementById('login-screen').style.display = 'flex';
+                    showLoginError('Oturum süresi doldu. Tekrar giriş yapın.');
+                    return;
+                }
+                if (!res.ok) {
+                    document.getElementById('nerv-feed').innerHTML = errorHtml;
+                    document.getElementById('seele-feed').innerHTML = errorHtml;
+                    return;
+                }
                 const data = await res.json();
                 latestData = data;
                 renderCabinets(data);
-            } catch (e) {}
+            } catch (error) {
+                document.getElementById('nerv-feed').innerHTML = errorHtml;
+                document.getElementById('seele-feed').innerHTML = errorHtml;
+            }
+        }
+
+        function renderFeedHtml(items, cardClass) {
+            if (!Array.isArray(items) || items.length === 0) {
+                return '<p class="empty-state">Kayıt yok.</p>';
+            }
+            return items.map(item => {
+                const imgUrl = safeImageUrl(item.img);
+                const imgHtml = imgUrl
+                    ? `<button type="button" class="update-img-btn" onclick="openLightbox('${encodeImageUrl(imgUrl)}')" aria-label="Görseli büyüt"><img src="${escapeHtml(imgUrl)}" class="update-img" alt="Arşiv görseli"></button>`
+                    : '';
+                return `<article class="update-item ${cardClass}">
+                    <div class="update-meta">[${escapeHtml(item.date)} - ${escapeHtml(item.time)}]</div>
+                    <div class="update-text">${escapeHtml(item.text)}</div>
+                    ${imgHtml}
+                </article>`;
+            }).join('');
         }
 
         function renderCabinets(data) {
-            // NERV
-            const nervItems = data.nerv_items || [];
-            let nervHtml = '';
-            nervItems.forEach((item, index) => {
-                nervHtml += `
-                    <div class="update-card nerv-card">
-                        <div class="update-meta" style="color:var(--nerv);">[${escapeHtml(item.date)} - ${escapeHtml(item.time)}]</div>
-                        <div style="white-space: pre-wrap; line-height:1.4;">${escapeHtml(item.text)}</div>
-                        ${safeImageUrl(item.img) ? `<img src="${escapeHtml(safeImageUrl(item.img))}" class="update-img" onclick="openLightbox('${encodeImageUrl(item.img)}')" alt="Görsel">` : ''}
-                    </div>
-                `;
-            });
-            document.getElementById('nerv-feed').innerHTML = nervHtml || '<span style="color:#666;">Kayıt yok.</span>';
-
-            // SEELE
-            const seeleItems = data.seele_items || [];
-            let seeleHtml = '';
-            seeleItems.forEach((item, index) => {
-                seeleHtml += `
-                    <div class="update-camp seele-card update-card">
-                        <div class="update-meta" style="color:var(--seele);">[${escapeHtml(item.date)} - ${escapeHtml(item.time)}]</div>
-                        <div style="white-space: pre-wrap; line-height:1.4;">${escapeHtml(item.text)}</div>
-                        ${safeImageUrl(item.img) ? `<img src="${escapeHtml(safeImageUrl(item.img))}" class="update-img" onclick="openLightbox('${encodeImageUrl(item.img)}')" alt="Görsel">` : ''}
-                    </div>
-                `;
-            });
-            document.getElementById('seele-feed').innerHTML = seeleHtml || '<span style="color:#666;">Kayıt yok.</span>';
+            document.getElementById('nerv-feed').innerHTML = renderFeedHtml(data.nerv_items, 'nerv-card');
+            document.getElementById('seele-feed').innerHTML = renderFeedHtml(data.seele_items, 'seele-card');
         }
 
-        function openLightbox(encodedImgSrc) {
-            document.getElementById('lightbox-img').src = decodeURIComponent(encodedImgSrc);
-            document.getElementById('lightbox').style.display = 'flex';
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox').style.display = 'none';
+        function mimeToExtension(mimeType) {
+            const map = {
+                'image/jpeg': 'jpg',
+                'image/jpg': 'jpg',
+                'image/png': 'png',
+                'image/webp': 'webp',
+                'image/gif': 'gif'
+            };
+            return map[String(mimeType || '').toLowerCase()] || 'png';
         }
 
         function downloadArchive() {
             if (!latestData) return;
             const sessionInput = document.getElementById('session-name').value.trim() || 'Oturum';
-            const dateStr = new Date().toISOString().slice(0,10);
-            const safeSessionTag = sessionInput.replace(/\s+/g, '-');
+            const dateStr = new Date().toISOString().slice(0, 10);
+            const safeSessionTag = sessionInput.replace(/[^a-zA-Z0-9_-]+/g, '-');
 
-            // 1. JSON Yedeğini İndir
             const blob = new Blob([JSON.stringify(latestData, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -313,41 +175,58 @@
             a.click();
             URL.revokeObjectURL(url);
 
-            // 2. Fotoğrafları Ayrı Ayrı İndir (İsimlendirme formatı ile: tarih_saat_oturum_fotoX)
             let photoCounter = 1;
             const allItems = [...(latestData.nerv_items || []), ...(latestData.seele_items || [])];
-            
+
             allItems.forEach(item => {
                 if (item.img && item.img.startsWith('data:image')) {
-                    const cleanDate = (item.date || dateStr).replace(/\./g, '-');
-                    const cleanTime = (item.time || '00-00').replace(/:/g, '-');
-                    const fileName = `${cleanDate}_${cleanTime}_${safeSessionTag}_foto${photoCounter}.png`;
+                    const parsed = dataURItoBlob(item.img);
+                    if (!parsed) return;
+                    const cleanDate = (item.date || dateStr).replace(/[.:/\\]+/g, '-');
+                    const cleanTime = (item.time || '00-00').replace(/[:./\\]+/g, '-');
+                    const ext = mimeToExtension(parsed.mime);
+                    const fileName = `${cleanDate}_${cleanTime}_${safeSessionTag}_foto${photoCounter}.${ext}`;
+                    const index = photoCounter;
 
-                    // Base64 verisini dosyaya dönüştürüp indir
-                    const imgBlob = dataURItoBlob(item.img);
-                    const imgUrl = URL.createObjectURL(imgBlob);
-                    const imgLink = document.createElement('a');
-                    imgLink.href = imgUrl;
-                    imgLink.download = fileName;
-                    imgLink.click();
-                    URL.revokeObjectURL(imgUrl);
+                    setTimeout(() => {
+                        const imgUrl = URL.createObjectURL(parsed.blob);
+                        const imgLink = document.createElement('a');
+                        imgLink.href = imgUrl;
+                        imgLink.download = fileName;
+                        imgLink.click();
+                        URL.revokeObjectURL(imgUrl);
+                    }, index * 150);
 
                     photoCounter++;
                 }
             });
+
+            showToast('Arşiv indirildi.', { type: 'success' });
         }
 
-        // Base64 verisini tarayıcıda indirilebilir dosya formatına çeviren yardımcı fonksiyon
         function dataURItoBlob(dataURI) {
-            const byteString = atob(dataURI.split(',')[1]);
-            const mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
-            const ab = new ArrayBuffer(byteString.length);
-            const ia = new Uint8Array(ab);
-            for (let i = 0; i < byteString.length; i++) {
-                ia[i] = byteString.charCodeAt(i);
+            try {
+                const parts = dataURI.split(',');
+                if (parts.length < 2) return null;
+                const mimeMatch = parts[0].match(/data:([^;]+);base64/i);
+                const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+                const byteString = atob(parts[1]);
+                const ab = new ArrayBuffer(byteString.length);
+                const ia = new Uint8Array(ab);
+                for (let i = 0; i < byteString.length; i++) {
+                    ia[i] = byteString.charCodeAt(i);
+                }
+                return { blob: new Blob([ab], { type: mime }), mime };
+            } catch (error) {
+                return null;
             }
-            return new Blob([ab], { type: mimeString });
         }
+
+        (async () => {
+            if (await checkExistingSession('admin')) {
+                await enterArchive();
+            }
+        })();
     </script>
 </body>
 </html>

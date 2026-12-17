@@ -19,8 +19,8 @@
   },
   "geo": {
     "nerv": {
-      "lat": 35.755985592926834,
-      "lng": 139.68498229980472
+      "lat": 38.37288556789897,
+      "lng": 141.06719970703128
     },
     "seele": {
       "lat": 51.45058375685898,
@@ -32,22 +32,350 @@
     },
     "angelActive": true,
     "angelName": "4th ANGEL: SACHIEL",
-    "angels": [
-      {
-        "id": "angel_1794423798194",
-        "name": "NİF ",
-        "lat": 29.53522956294847,
-        "lng": 19.687500000000004
-      }
-    ]
+    "angels": []
   },
-  "nerv_items": [],
+  "nerv_items": [
+    {
+      "date": "2026-12-15",
+      "time": "22:39:04",
+      "text": "DİKKAT EDİLECEK KURALLAR VE TUZAKLAR\n\n1. Grafiğin neyi anlattığını kesinlikle yanlış yorumlama\n\nBir biyoloji grafiğini çözmeye başlamadan önce mutlaka şu unsurları incele:\n\n- Yatay eksende ne gösteriliyor?\n- Dikey eksende ne ölçülüyor?\n- Grafik hangi biyolojik olayı temsil ediyor?\n- Eğrinin yükselmesi, alçalması veya sabit kalması ne anlama geliyor?\n- Eksenlerin birimleri veya açıklamaları var mı?\n\nBu soruda grafikler sindirim kanalında besin miktarının değişimini göstermektedir.\n\nGrafikleri besin tüketimi, günlük diyet, metabolizma, enerji ihtiyacı veya beslenme alışkanlıkları şeklinde yorumlamak tamamen yanlıştır.\n\nÖnemli: Grafikteki değişimleri yorumlamadan önce mutlaka sorunun bağlamını belirle.\n\n2. Yatay ve azalan grafiklerin anlamını karıştırma\n\nSindirilmemiş besin miktarını gösteren bir grafikte:\n\n- Yatay çizgi: O bölgede kimyasal sindirim gerçekleşmediğini gösterir.\n- Aşağı yönlü çizgi: Kimyasal sindirim gerçekleştiği için sindirilmemiş besin miktarının azaldığını gösterir.\n- Yukarı yönlü çizgi: Sisteme yeni madde eklenmesi veya ölçülen değişkenin farklılaşması gibi başka bir durumu gösterebilir. Bağlamı incelemeden yorumlama.\n\nYatay çizgi, besinin o bölgede hiç bulunmadığı anlamına gelmez. Besin bulunabilir ancak kimyasal sindirime uğramıyor olabilir.\n\nAyrıca sindirim ile emilim kavramlarını birbirine karıştırma. Bir besinin kimyasal sindirime uğraması ile oluşan yapı taşlarının kana veya lenfe geçmesi farklı olaylardır.\n\n3. Sindirim başlangıç noktalarını ezbere değil, mantığıyla bil\n\nLise biyolojisi kapsamında temel sindirim bilgileri:\n\nKARBONHİDRAT\n\n- Ağız: Sindirim başlar.\n- Mide: Kimyasal sindirim durur.\n- İnce bağırsak: Sindirim devam eder ve tamamlanır.\n\nPROTEİN\n\n- Ağız: Kimyasal sindirim gerçekleşmez.\n- Mide: Pepsin ile sindirim başlar.\n- İnce bağırsak: Sindirim devam eder ve tamamlanır.\n\nYAĞ\n\n- Ağız: Temel lise sindirim şemasında kimyasal sindirim kabul edilmez.\n- Mide: Temel lise sindirim şemasında kimyasal sindirim kabul edilmez.\n- İnce bağırsak: Kimyasal sindirim gerçekleşir.\n\nBu bilgileri grafiklerle eşleştirirken başlangıç, duraklama ve devam etme noktalarına dikkat et.\n\n4. En önemli tuzak: Fiziksel sindirim ile kimyasal sindirimi karıştırma\n\nSafra, karaciğerde üretilir ve ince bağırsağa gönderilir.\n\nSafranın görevi yağları küçük damlacıklara ayırarak fiziksel sindirime yardımcı olmaktır.\n\nAncak safra bir sindirim enzimi değildir ve yağların kimyasal bağlarını parçalamaz.\n\nYağların kimyasal sindirimini esas olarak lipaz enzimi gerçekleştirir.\n\nDolayısıyla bir soruda safra salgılanıyor diye bunu doğrudan kimyasal sindirim olarak değerlendirme.\n\n5. Grafikteki bölgelerin sırasına dikkat et\n\nAğız, mide ve ince bağırsak birbirinden bağımsız veya rastgele sıralanmış bölgeler değildir. Sindirim kanalındaki anatomik sıraya göre değerlendirilmelidir.\n\nBir grafikte besin miktarının hangi bölgede azalmaya başladığını belirlemeden besin türünü seçme.\n\nÖrneğin:\n\n- Ağızda azalma, midede sabitlik ve ince bağırsakta tekrar azalma: Karbonhidrat.\n- Ağızda sabitlik, mide ve ince bağırsakta azalma: Protein.\n- Ağız ve midede sabitlik, ince bağırsakta azalma: Yağ.\n\n6. Kaynakta bulunmayan bilgileri uydurma\n\nSoru metni ve grafikleri yeterli bilgi sağlıyorsa çözümü doğrudan bunlara dayandır.\n\nKaynakta olmayan bir grafik eğilimi, açıklama, biyolojik olay veya cevap anahtarı varmış gibi davranma.\n\nBir kaynakta yalnızca sorunun görseli ve seçenekleri bulunuyorsa, kaynağın cevap anahtarını doğruladığını iddia etme.\n\nGenel biyoloji bilgisini kullanıyorsan bunu kaynakta yazan bilgiyle karıştırma.\n\n7. Şıkları kontrol etmeden cevap verme\n\nGrafiklerin her birini bağımsız olarak yorumla.\n\nÖnce X, Y ve Z'nin hangi besin türü olduğunu belirle. Daha sonra seçeneklerle eşleştir.\n\nSadece bir şıkkın diğerlerine göre mantıklı görünmesine dayanarak cevap verme.\n\nHer üç eşleştirmenin de doğru olduğundan emin ol.\n\n8. Son kontrol mekanizması\n\nCevabı vermeden önce kendine şu soruları sor:\n\n1. Grafiğin yatay ve dikey eksenlerini doğru yorumladım mı?\n2. Azalan çizgileri kimyasal sindirimle doğru eşleştirdim mi?\n3. Ağız, mide ve ince bağırsaktaki sindirim başlangıçlarını biliyor muyum?\n4. Fiziksel sindirim ile kimyasal sindirimi ayırdım mı?\n5. Her besin türünü kendi grafiğiyle ayrı ayrı karşılaştırdım mı?\n6. Seçtiğim şıkta X, Y ve Z'nin tamamı doğru mu?\n7. Kaynakta bulunmayan herhangi bir bilgiyi gerçekmiş gibi sundum mu?\n\nBu kontroller tamamlanmadan kesin cevap verme.\n\nTEMEL İLKE: Önce soruyu ve grafiği doğru anla, sonra biyoloji bilgisini uygula, en son şıkları değerlendir. Grafiğin anlamını belirlemeden ezber bilgisiyle veya varsayımla cevap üretme.",
+      "img": null
+    },
+    {
+      "date": "2026-12-15",
+      "time": "22:39:04",
+      "text": "DOĞRU ÇÖZÜM VE CEVAP\n\nDoğru cevap: C) Protein – Yağ – Karbonhidrat\n\n1. Sorunun doğru yorumlanması\n\nSoruda X, Y ve Z besinlerinin sindirim kanalında ilerlerken miktarlarının zamanla nasıl değiştiği gösterilmektedir.\n\nGrafiklerin yorumlanmasında öncelikle şu ayrım yapılmalıdır:\n\n- Yatay eksen, besinlerin sindirim kanalındaki ilerleyişini gösterir.\n- Dikey eksen, sindirilmemiş besin miktarını gösterir.\n- Eğrinin azaldığı bölgeler, besinin kimyasal sindiriminin gerçekleştiğini gösterir.\n- Eğrinin yatay olduğu bölgeler, ilgili besinin o bölgede kimyasal sindirime uğramadığını gösterir.\n\nGrafiklerin amacı besin tüketimini, metabolik hızı veya vücudun besin ihtiyacını göstermek değildir. Sindirim sistemindeki kimyasal sindirim süreçlerini göstermektir.\n\n2. X grafiğinin incelenmesi\n\nX grafiğinde besin miktarı ağız bölgesinde sabit kalmaktadır. Mide bölgesinden itibaren azalmaya başlamakta ve ince bağırsakta azalmaya devam etmektedir.\n\nBu durum proteinlerin sindirimine uygundur.\n\n- Ağızda proteinlerin kimyasal sindirimi gerçekleşmez.\n- Midede pepsin enzimiyle protein sindirimi başlar.\n- İnce bağırsakta pankreas ve bağırsak enzimleriyle protein sindirimi devam eder.\n\nDolayısıyla X = PROTEİN.\n\n3. Y grafiğinin incelenmesi\n\nY grafiğinde besin miktarı ağız ve mide boyunca sabit kalmaktadır. İnce bağırsakta ise azalmaya başlamaktadır.\n\nBu durum yağların sindirimine uygundur.\n\n- Ağızda yağların kimyasal sindirimi lise biyolojisi kapsamında dikkate alınmaz.\n- Midede yağların kimyasal sindirimi temel sindirim şemasında gerçekleşmez kabul edilir.\n- İnce bağırsakta safra yağları fiziksel olarak küçük damlacıklara ayırır.\n- Pankreas lipazı yağların kimyasal sindirimini gerçekleştirir.\n\nBurada önemli bir ayrıntı vardır: Safranın yağları emülsifiye etmesi kimyasal sindirim değildir. Kimyasal sindirimi enzimler gerçekleştirir.\n\nDolayısıyla Y = YAĞ.\n\n4. Z grafiğinin incelenmesi\n\nZ grafiğinde besin miktarı ağız bölgesinde azalmaktadır. Mide bölgesinde sabit kalmakta, ince bağırsakta tekrar azalmaktadır.\n\nBu durum karbonhidratların sindirimine uygundur.\n\n- Ağızda tükürükte bulunan amilaz enzimi karbonhidratların sindirimini başlatır.\n- Midede asidik ortam nedeniyle tükürük amilazının etkinliği durur. Bu nedenle karbonhidratların kimyasal sindirimi temel lise biyolojisi şemasında gerçekleşmez kabul edilir.\n- İnce bağırsakta pankreas amilazı ve bağırsak enzimleri karbonhidrat sindirimini devam ettirir.\n\nDolayısıyla Z = KARBONHİDRAT.\n\n5. Sonuç\n\nGrafiklerden elde edilen eşleştirme:\n\n- X = Protein\n- Y = Yağ\n- Z = Karbonhidrat\n\nBuna göre doğru seçenek:\n\nC) Protein – Yağ – Karbonhidrat",
+      "img": null
+    }
+  ],
   "seele_items": [],
   "craters": [],
   "units": [],
   "speedMultiplier": 10,
   "defenses": [],
   "access_logs": [
+    {
+      "time": "22:45:11",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:43:23",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:43:20",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:42:10",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:41:39",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:41:34",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:40:42",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:40:41",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:40:11",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:39:11",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:38:53",
+      "date": "15.12.2026",
+      "ip": "192.168.0.101",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "time": "22:38:31",
+      "date": "15.12.2026",
+      "ip": "192.168.0.101",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "time": "22:38:25",
+      "date": "15.12.2026",
+      "ip": "192.168.0.101",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "time": "22:38:18",
+      "date": "15.12.2026",
+      "ip": "192.168.0.101",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36"
+    },
+    {
+      "time": "22:36:18",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:36:16",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:31:57",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "19:23:31",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/seele.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "19:23:30",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "19:23:22",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "19:23:16",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:29",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:28",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:27",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/seele.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:23",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/seele.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:22",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:20",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:02",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:01",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:43:00",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:41:09",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/archive.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:40:57",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "00:40:47",
+      "date": "15.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:08:46",
+      "date": "11.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:07:01",
+      "date": "11.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:04:19",
+      "date": "11.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "22:02:06",
+      "date": "11.12.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 OPR/141.0.0.0"
+    },
+    {
+      "time": "18:30:16",
+      "date": "21.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "18:30:16",
+      "date": "21.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "18:30:13",
+      "date": "21.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "17:15:40",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "17:15:40",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "17:15:38",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "17:11:15",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/admin_map.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "17:11:14",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/nerv.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
+    {
+      "time": "17:11:12",
+      "date": "17.11.2026",
+      "ip": "127.0.0.1",
+      "page": "/index.html",
+      "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 OPR/139.0.0.0"
+    },
     {
       "time": "01:07:24",
       "date": "17.11.2026",

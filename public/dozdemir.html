@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Breakout</title>
     <style>
         * { box-sizing: border-box; }
@@ -10,11 +11,12 @@
             color: #e0e0e0; 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
             display: flex; 
+            flex-wrap: wrap;
             align-items: center; 
             justify-content: center; 
             min-height: 100vh; 
             margin: 0; 
-            overflow: hidden;
+            padding: 16px;
             gap: 20px;
         }
 
@@ -39,7 +41,10 @@
         canvas { 
             background: #181818; 
             border: 1px solid #2d2d2d; 
-            border-radius: 6px; 
+            border-radius: 6px;
+            max-width: 100%;
+            height: auto;
+            display: block;
         }
 
         .scoreboard {
@@ -99,7 +104,7 @@
             border-radius: 4px;
             cursor: pointer;
             font-size: 12px;
-            transition: 0.15s;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
             margin-top: 10px;
         }
 
@@ -108,10 +113,16 @@
             color: #fff;
         }
 
+        .name-btn:focus-visible,
+        .music-btn:focus-visible {
+            outline: 2px solid #61afef;
+            outline-offset: 2px;
+        }
+
         .hint {
             margin-top: 10px;
             font-size: 11px;
-            color: #666;
+            color: #8b949e;
             text-align: center;
         }
 
@@ -122,13 +133,13 @@
             right: 20px;
             background: #1e1e1e;
             border: 1px solid #2d2d2d;
-            color: #aaa;
+            color: #bbb;
             padding: 8px 14px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 12px;
             font-family: inherit;
-            transition: 0.15s;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         }
         .music-btn:hover {
             background: #252525;
@@ -143,7 +154,7 @@
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">Müzik: Kapalı 🔇</button>
+<button type="button" class="music-btn" id="musicToggleBtn" onclick="toggleMusic()">Müzik: Kapalı</button>
 
 <div class="main-container">
     <div class="stats">
@@ -160,7 +171,7 @@
         <h3>EN YÜKSEK SKORLAR</h3>
         <ol class="score-list" id="highScoresList"></ol>
     </div>
-    <button class="name-btn" onclick="askPlayerName()">İsim: <span id="currentPlayer">...</span></button>
+    <button type="button" class="name-btn" onclick="askPlayerName()">İsim: <span id="currentPlayer">...</span></button>
 </div>
 
 <script>
@@ -178,20 +189,20 @@ function toggleMusic() {
     const btn = document.getElementById("musicToggleBtn");
     if (bgMusic.paused) {
         bgMusic.play().then(() => {
-            btn.textContent = "Müzik: Açık 🔊";
-        }).catch(err => {
-            alert("Müzik dosyası bulunamadı ya da oynatılamadı. Dosya adını kontrol edin!");
+            btn.textContent = "Müzik: Açık";
+        }).catch(() => {
+            btn.textContent = "Müzik: Dosya Yok";
         });
     } else {
         bgMusic.pause();
-        btn.textContent = "Müzik: Kapalı 🔇";
+        btn.textContent = "Müzik: Kapalı";
     }
 }
 
 let score = 0;
 let currentLevel = 0;
 let ballLaunched = false;
-let playerName = localStorage.getItem("breakout_player") || "";
+let playerName = localStorage.getItem("breakout_player") || "Oyuncu";
 
 function askPlayerName() {
     let input = prompt("Lütfen isminizi girin:", playerName || "Oyuncu");
@@ -206,11 +217,7 @@ function askPlayerName() {
     }
 }
 
-if (!playerName) {
-    askPlayerName();
-} else {
-    document.getElementById("currentPlayer").textContent = playerName;
-}
+document.getElementById("currentPlayer").textContent = playerName;
 
 let highScores = JSON.parse(localStorage.getItem("breakout_highscores_clean")) || [
     { name: "Pro", score: 500 },
@@ -347,6 +354,9 @@ function loadLevel(levelIndex) {
 }
 
 document.addEventListener("keydown", (e) => {
+    if (["Right", "ArrowRight", "Left", "ArrowLeft", "ArrowUp", " "].includes(e.key)) {
+        e.preventDefault();
+    }
     if (e.key === "Right" || e.key === "ArrowRight") keys.right = true;
     if (e.key === "Left" || e.key === "ArrowLeft") keys.left = true;
     if ((e.key === " " || e.key === "ArrowUp") && !ballLaunched) ballLaunched = true;
@@ -422,10 +432,20 @@ function update() {
             ball.x += ball.dx;
             ball.y += ball.dy;
 
-            if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) ball.dx = -ball.dx;
-            if (ball.y - ball.radius < 0) ball.dy = -ball.dy;
+            if (ball.x + ball.radius > canvas.width) {
+                ball.x = canvas.width - ball.radius;
+                ball.dx = -Math.abs(ball.dx);
+            } else if (ball.x - ball.radius < 0) {
+                ball.x = ball.radius;
+                ball.dx = Math.abs(ball.dx);
+            }
+            if (ball.y - ball.radius < 0) {
+                ball.y = ball.radius;
+                ball.dy = Math.abs(ball.dy);
+            }
 
-            if (ball.y + ball.radius >= canvas.height - paddle.height && ball.x >= paddle.x && ball.x <= paddle.x + paddle.width) {
+            if (ball.y + ball.radius >= canvas.height - paddle.height && ball.y - ball.radius <= canvas.height && ball.x >= paddle.x && ball.x <= paddle.x + paddle.width) {
+                ball.y = canvas.height - paddle.height - ball.radius;
                 ball.dy = -Math.abs(ball.dy);
                 let hitPoint = ball.x - (paddle.x + paddle.width / 2);
                 ball.dx = hitPoint * 0.08; 

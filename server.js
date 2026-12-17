@@ -37,7 +37,7 @@ app.use(session({
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    ...(pool ? { store: new (connectPgSimple(session))({ pool }) } : {}),
+    ...(pool ? { store: new (connectPgSimple(session))({ pool, createTableIfMissing: true }) } : {}),
     cookie: {
         secure: process.env.NODE_ENV === 'production',
         httpOnly: true,
@@ -48,7 +48,8 @@ app.use(session({
 
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 3000,
+    limit: 50,
+    skipSuccessfulRequests: true,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
     message: { error: 'Çok fazla giriş denemesi. Lütfen daha sonra tekrar deneyin.' }
@@ -128,9 +129,21 @@ function publicDataForRole(data, role) {
     if (role === 'nerv') {
         delete publicData.seele_items;
         delete publicData.seele_stats;
+        publicData.units = Array.isArray(data.units)
+            ? data.units.filter(u => (u.faction || 'nerv') === 'nerv' || Boolean(u.isPublic))
+            : [];
+        publicData.defenses = Array.isArray(data.defenses)
+            ? data.defenses.filter(d => (d.faction || 'nerv') === 'nerv' || Boolean(d.isPublic))
+            : [];
     } else if (role === 'seele') {
         delete publicData.nerv_items;
         delete publicData.nerv_stats;
+        publicData.units = Array.isArray(data.units)
+            ? data.units.filter(u => u.faction === 'seele' || Boolean(u.isPublic))
+            : [];
+        publicData.defenses = Array.isArray(data.defenses)
+            ? data.defenses.filter(d => d.faction === 'seele' || Boolean(d.isPublic))
+            : [];
     }
 
     return publicData;
@@ -138,9 +151,9 @@ function publicDataForRole(data, role) {
 
 // Bağlanan her cihazın IP, Cihaz ve Sayfa Erişim Kaydını (Log) Tutma
 app.use((req, res, next) => {
-    const trackedPages = ['/', '/index.html', '/nerv.html', '/seele.html', '/admin_map.html'];
+    const trackedPages = ['/', '/index.html', '/nerv.html', '/seele.html', '/admin_map.html', '/archive.html'];
     if (trackedPages.includes(req.path)) {
-        const clientIp = req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'Bilinmiyor';
+        const clientIp = String(req.ip || req.socket.remoteAddress || 'Bilinmiyor').replace('::ffff:', '');
         const userAgent = req.headers['user-agent'] || 'Bilinmeyen Cihaz';
         
         queueDataUpdate((appData) => {
@@ -149,7 +162,7 @@ app.use((req, res, next) => {
                     appData.access_logs.unshift({
                         time: new Date().toLocaleTimeString('tr-TR'),
                         date: new Date().toLocaleDateString('tr-TR'),
-                        ip: clientIp.replace('::ffff:', ''),
+                        ip: clientIp,
                         page: req.path === '/' ? '/index.html' : req.path,
                         device: userAgent
                     });
@@ -202,6 +215,28 @@ app.post('/api/login', loginLimiter, async (req, res) => {
         console.error('Giriş verisi okunamadı:', error);
         return res.status(500).json({ error: 'Veri okuma hatası.' });
     }
+});
+
+app.get('/api/session', (req, res) => {
+    const authenticated = Boolean(req.session && req.session.role);
+    res.json({
+        authenticated,
+        role: authenticated ? req.session.role : null
+    });
+});
+
+app.post('/api/logout', (req, res) => {
+    if (!req.session) {
+        return res.json({ success: true });
+    }
+    req.session.destroy(err => {
+        if (err) {
+            console.error('Oturum sonlandırılamadı:', err);
+            return res.status(500).json({ error: 'Oturum sonlandırılamadı.' });
+        }
+        res.clearCookie('connect.sid');
+        return res.json({ success: true });
+    });
 });
 
 app.get('/api/data', async (req, res) => {

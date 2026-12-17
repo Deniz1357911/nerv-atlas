@@ -20,20 +20,7 @@
             font-family: 'Press Start 2P', monospace;
         }
 
-        .glow-text {
-            text-shadow: 0 0 10px rgba(239, 68, 68, 0.7), 0 0 20px rgba(239, 68, 68, 0.5);
-        }
-
-        .glow-cyan {
-            text-shadow: 0 0 10px rgba(6, 182, 212, 0.7), 0 0 20px rgba(6, 182, 212, 0.5);
-        }
-
-        .glow-yellow {
-            text-shadow: 0 0 10px rgba(234, 179, 8, 0.7), 0 0 20px rgba(234, 179, 8, 0.5);
-        }
-
         canvas {
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
             border: 2px solid #1e293b;
         }
     </style>
@@ -61,7 +48,7 @@
 
             <!-- Overlay Screen (Start / Game Over / Pause) -->
             <div id="overlay" class="absolute inset-0 bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center rounded-lg">
-                <h1 id="overlayTitle" class="text-3xl sm:text-5xl font-extrabold mb-4 text-red-500 glow-text tracking-wider">GALAGA 2.0</h1>
+                <h1 id="overlayTitle" class="text-3xl sm:text-5xl font-extrabold mb-4 text-red-500">GALAGA 2.0</h1>
                 <p id="overlaySubtitle" class="text-xs sm:text-sm text-cyan-300 mb-6 max-w-md leading-relaxed">
                     DEFEND THE GALAXY THROUGH UNLIMITED STAGES!
                 </p>
@@ -75,7 +62,7 @@
                     <p>← / → or A / D : Move | SPACE : Fire | P : Pause</p>
                 </div>
 
-                <button id="startBtn" class="px-8 py-4 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg border-b-4 border-red-800 hover:border-red-600 active:border-b-0 active:translate-y-1 transition-all shadow-lg text-sm tracking-widest cursor-pointer">
+                <button type="button" id="startBtn" class="px-8 py-4 bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg border-b-4 border-red-800 hover:border-red-600 active:border-b-0 active:translate-y-1 transition-colors text-sm cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
                     START GAME
                 </button>
             </div>
@@ -90,10 +77,10 @@
         <!-- On-Screen Touch Controls (Mobile) -->
         <div class="w-full flex justify-between items-center mt-2 gap-2 sm:hidden px-2">
             <div class="flex gap-2 w-1/2">
-                <button id="btnLeft" class="flex-1 py-4 bg-slate-800 active:bg-slate-700 text-white font-bold rounded-lg border border-slate-700 text-xl touch-none">←</button>
-                <button id="btnRight" class="flex-1 py-4 bg-slate-800 active:bg-slate-700 text-white font-bold rounded-lg border border-slate-700 text-xl touch-none">→</button>
+                <button type="button" id="btnLeft" class="flex-1 py-4 bg-slate-800 active:bg-slate-700 text-white font-bold rounded-lg border border-slate-700 text-xl touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400" aria-label="Move Left">←</button>
+                <button type="button" id="btnRight" class="flex-1 py-4 bg-slate-800 active:bg-slate-700 text-white font-bold rounded-lg border border-slate-700 text-xl touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400" aria-label="Move Right">→</button>
             </div>
-            <button id="btnFire" class="w-1/2 py-4 bg-red-600 active:bg-red-700 text-white font-bold rounded-lg border border-red-500 text-base tracking-wider touch-none">FIRE</button>
+            <button type="button" id="btnFire" class="w-1/2 py-4 bg-red-600 active:bg-red-700 text-white font-bold rounded-lg border border-red-500 text-base touch-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">FIRE</button>
         </div>
     </div>
 
@@ -227,7 +214,7 @@
         // Game State Variables
         let gameState = 'START'; // 'START', 'PLAYING', 'PAUSED', 'GAMEOVER'
         let score = 0;
-        let highScore = localStorage.getItem('galaga_highscore') || 0;
+        let highScore = Number(localStorage.getItem('galaga_highscore')) || 0;
         highVal.textContent = String(highScore).padStart(5, '0');
         let lives = 3;
         let wave = 1;
@@ -338,10 +325,7 @@
 
             draw() {
                 ctx.fillStyle = this.color;
-                ctx.shadowColor = this.color;
-                ctx.shadowBlur = 8;
                 ctx.fillRect(this.x, this.y, this.width, this.height);
-                ctx.shadowBlur = 0;
             }
 
             update() {
@@ -595,10 +579,15 @@
 
         // --- Game Controls ---
         window.addEventListener('keydown', (e) => {
-            if (e.code === 'KeyP') togglePause();
+            if (['ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
+                e.preventDefault();
+            }
+            if (e.code === 'KeyP' && !e.repeat) togglePause();
             keys[e.code] = true;
         });
-        window.addEventListener('keyup', (e) => keys[e.code] = false);
+        window.addEventListener('keyup', (e) => {
+            keys[e.code] = false;
+        });
 
         // Touch Controls
         const btnLeft = document.getElementById('btnLeft');
@@ -608,6 +597,7 @@
         const bindTouch = (elem, setter) => {
             elem.addEventListener('touchstart', (e) => { e.preventDefault(); setter(true); sound.init(); });
             elem.addEventListener('touchend', (e) => { e.preventDefault(); setter(false); });
+            elem.addEventListener('touchcancel', (e) => { e.preventDefault(); setter(false); });
         };
         bindTouch(btnLeft, val => touchLeft = val);
         bindTouch(btnRight, val => touchRight = val);
@@ -700,14 +690,16 @@
                 player.draw();
 
                 // Player Bullets
-                playerBullets.forEach((bullet, index) => {
+                for (let index = playerBullets.length - 1; index >= 0; index--) {
+                    const bullet = playerBullets[index];
                     bullet.update();
                     bullet.draw();
                     if (!bullet.active) playerBullets.splice(index, 1);
-                });
+                }
 
                 // Enemy Bullets
-                enemyBullets.forEach((bullet, index) => {
+                for (let index = enemyBullets.length - 1; index >= 0; index--) {
+                    const bullet = enemyBullets[index];
                     bullet.update();
                     bullet.draw();
 
@@ -715,41 +707,47 @@
                         bullet.active = false;
                         enemyBullets.splice(index, 1);
                         playerHit();
+                        continue;
                     }
                     if (!bullet.active) enemyBullets.splice(index, 1);
-                });
+                }
 
                 // Enemy Updates & Collisions
-                enemies.forEach((enemy, eIndex) => {
+                for (let eIndex = enemies.length - 1; eIndex >= 0; eIndex--) {
+                    const enemy = enemies[eIndex];
                     enemy.update(formationOffsetX);
                     enemy.draw();
 
+                    let enemyDestroyed = false;
                     // Collision: Player Bullets -> Enemy
-                    playerBullets.forEach((bullet, bIndex) => {
+                    for (let bIndex = playerBullets.length - 1; bIndex >= 0; bIndex--) {
+                        const bullet = playerBullets[bIndex];
                         if (bullet.active && isColliding(bullet, enemy)) {
                             bullet.active = false;
                             playerBullets.splice(bIndex, 1);
-                            
+
                             enemy.hp--;
                             if (enemy.hp <= 0) {
                                 sound.playExplosion();
                                 createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, '#f59e0b');
-                                
-                                // Point calculations
+
                                 const diveBonus = enemy.state === 'DIVING' ? 150 : 0;
                                 const basePoints = enemy.type * 100;
                                 score += basePoints + diveBonus;
                                 scoreVal.textContent = String(score).padStart(5, '0');
-                                
+
                                 if (isChallengingStage) challengingHits++;
 
                                 enemies.splice(eIndex, 1);
+                                enemyDestroyed = true;
+                                break;
                             } else {
-                                // Hit feedback particle
                                 createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2, '#60a5fa', 5);
                             }
                         }
-                    });
+                    }
+
+                    if (enemyDestroyed) continue;
 
                     // Collision: Enemy Body -> Player (Safe in Challenging Stage unless direct hit)
                     if (player.invulnerable === 0 && isColliding(enemy, player)) {
@@ -759,7 +757,7 @@
                             playerHit();
                         }
                     }
-                });
+                }
 
                 // Stage Completion Logic
                 if (enemies.length === 0 && stageTransitionTimer <= 0) {
@@ -787,12 +785,9 @@
                     
                     if (isChallengingStage) {
                         ctx.fillStyle = '#facc15';
-                        ctx.shadowColor = '#facc15';
                     } else {
                         ctx.fillStyle = '#22d3ee';
-                        ctx.shadowColor = '#22d3ee';
                     }
-                    ctx.shadowBlur = 12;
                     ctx.fillText(stageBannerText, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 20);
                     
                     if (isChallengingStage) {
@@ -804,11 +799,12 @@
                 }
 
                 // Update Explosions
-                particles.forEach((p, index) => {
+                for (let index = particles.length - 1; index >= 0; index--) {
+                    const p = particles[index];
                     p.update();
                     p.draw();
                     if (p.life <= 0) particles.splice(index, 1);
-                });
+                }
             }
 
             requestAnimationFrame(loop);
